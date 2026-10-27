@@ -1,0 +1,74 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Patient Lab Diagnostics & Pathology Reports
+     (views/pages/patient/lab_reports.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Diagnostic & Pathology Lab Reports
+    </h1>
+    <p class="text-muted text-sm">Blood chemistry panels, radiology scans, and AI biomarker summaries</p>
+  </div>
+</div>
+
+<div class="card mb-4" style="border-left: 4px solid var(--success);">
+  <div class="flex-between mb-3">
+    <div>
+      <span class="badge badge-success mb-1">Status: Completed</span>
+      <h3 style="font-size: 1.15rem; font-weight: 800;">
+        Comprehensive Metabolic Panel & Lipid Profile
+      </h3>
+      <div class="text-xs text-muted">Apex Clinical Pathology • Feb 14, 2025</div>
+    </div>
+    <button class="btn btn-secondary btn-sm" onclick="alert('Downloading Diagnostic Lab PDF...')">
+      <i data-lucide="download"></i> Download Report
+    </button>
+  </div>
+
+  <div class="table-container mt-3">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Test Parameter</th>
+          <th>Observed Value</th>
+          <th>Reference Range</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Total Cholesterol</strong></td>
+          <td>185 mg/dL</td>
+          <td>&lt; 200 mg/dL</td>
+          <td><span class="badge badge-success">Optimal</span></td>
+        </tr>
+        <tr>
+          <td><strong>HDL (Good) Cholesterol</strong></td>
+          <td>54 mg/dL</td>
+          <td>&gt; 40 mg/dL</td>
+          <td><span class="badge badge-success">Normal</span></td>
+        </tr>
+        <tr>
+          <td><strong>Triglycerides</strong></td>
+          <td>142 mg/dL</td>
+          <td>&lt; 150 mg/dL</td>
+          <td><span class="badge badge-success">Normal</span></td>
+        </tr>
+        <tr>
+          <td><strong>Fasting Blood Glucose</strong></td>
+          <td>92 mg/dL</td>
+          <td>70 - 99 mg/dL</td>
+          <td><span class="badge badge-success">Normal</span></td>
+        </tr>
+        <tr>
+          <td><strong>Serum Creatinine</strong></td>
+          <td>0.9 mg/dL</td>
+          <td>0.7 - 1.3 mg/dL</td>
+          <td><span class="badge badge-success">Normal</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

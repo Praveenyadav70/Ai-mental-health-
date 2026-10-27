@@ -1,0 +1,39 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     View: register.ejs (Create New Account & Patient/Doctor/Paramedic Registration)
+     ========================================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <div id="app-container">
+    <%- include('partials/broadcast') %>
+    <%- include('partials/navbar') %>
+
+    <div class="main-layout">
+      <main id="main-content">
+        <!-- Rendered dynamically by window.renderAuth('register') & window.liveDoctorHologram -->
+      </main>
+    </div>
+  </div>
+
+  <%- include('partials/modals') %>
+  <%- include('partials/scripts') %>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.appState) {
+        window.appState.authMode = 'register';
+      }
+      if (window.renderAuth) {
+        window.renderAuth(true);
+      }
+    });
+  </script>
+
+</body>
+</html>

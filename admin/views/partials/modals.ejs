@@ -1,0 +1,849 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Partial: Global Modals & Real-Time Dialog System
+     [SIH Presentation Highlights]:
+     1. Instant 1-Tap SOS Emergency Dispatch (Hospital + GPS Triage)
+     2. Driver / Paramedic Critical Siren Dispatch Alert (Audio + Visual HUD)
+     3. HIPAA-Compliant Telehealth Video Consultation Room
+     4. Digital Appointment Booking & Consultation Scheduler
+     5. Doctor e-Prescription & Drug Advisory Studio
+     ========================================================================== -->
+
+<!-- ==========================================================================
+     1. 🚨 PARAMEDIC / DRIVER SIREN EMERGENCY DISPATCH MODAL
+     Triggered via WebSocket / Firebase when a new emergency dispatch is broadcast
+     ========================================================================== -->
+<div id="emergency-dispatch-modal" class="modal-backdrop">
+  <div class="modal-dialog siren-modal">
+    <div class="modal-header" style="background: rgba(255, 59, 48, 0.15); border-color: rgba(255, 59, 48, 0.3);">
+      <h3 class="card-title text-red">
+        <i data-lucide="siren" class="text-red"></i>
+        CRITICAL EMERGENCY DISPATCH ALERT
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.emergencyModal ? window.emergencyModal.close() : null" title="Close Alert">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    
+    <!-- Dynamic Emergency Content (Patient, GPS, Trauma Type, ETA) -->
+    <div class="modal-body" id="emergency-modal-content">
+      <!-- Injected dynamically by client state -->
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="window.emergencyModal ? window.emergencyModal.close() : null">
+        Decline / Re-route
+      </button>
+      <button class="btn btn-danger" id="btn-accept-dispatch" onclick="window.emergencyModal ? window.emergencyModal.acceptEmergency() : null">
+        <i data-lucide="check-circle-2"></i> Accept & Navigate GPS
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     2. 🩺 TELEHEALTH ENCRYPTED VIDEO CONSULTATION ROOM MODAL
+     Provides zero-latency peer video consultation between Doctor & Patient
+     ========================================================================== -->
+<div id="video-call-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 850px;">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="video"></i>
+        MEDIRESQ Telehealth Encrypted Room
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.videoModal ? window.videoModal.close() : null" title="Exit Room">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Video Feed & Medical Chat Canvas -->
+    <div class="modal-body" id="video-modal-content">
+      <!-- Injected dynamically by client video controller -->
+    </div>
+
+    <div class="modal-footer flex-between">
+      <span class="text-xs text-muted" style="display: flex; align-items: center; gap: 0.3rem;">
+        <i data-lucide="shield-check" class="text-green" style="width: 14px; height: 14px;"></i>
+        HIPAA & HL7 End-to-End Encrypted Session
+      </span>
+      <button class="btn btn-danger btn-sm" onclick="window.videoModal ? window.videoModal.close() : null">
+        <i data-lucide="phone-off"></i> End Call
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     3. 🚑 INSTANT 1-TAP SOS EMERGENCY DISPATCH MODAL
+     Enables patient or bystander to summon nearest ACLS ambulance in under 3 seconds
+     ========================================================================== -->
+<div id="sos-modal" class="modal-backdrop">
+  <div class="modal-dialog">
+    <div class="modal-header" style="border-color: rgba(255, 59, 48, 0.3);">
+      <h3 class="card-title text-red">
+        <i data-lucide="alert-triangle"></i>
+        Trigger Immediate Ambulance Dispatch
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeSosModal()" title="Cancel SOS">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="sos-form" onsubmit="window.handleSosSubmit(event)">
+        
+        <!-- Patient Information -->
+        <div class="form-group">
+          <label class="form-label">Patient Full Name & Contact Number</label>
+          <div class="grid-2">
+            <input type="text" id="sos-patient-name" class="form-control" placeholder="Full Name" value="Alex Johnson" required />
+            <input type="tel" id="sos-patient-phone" class="form-control" placeholder="+91 98765 43210" value="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <!-- Triage Severity Level -->
+        <div class="form-group">
+          <label class="form-label">Triage Severity Level</label>
+          <select id="sos-severity" class="form-control" required>
+            <option value="Critical (Red)" selected>🚨 Critical (Red) - Cardiac Arrest / Major Trauma / Stroke</option>
+            <option value="High (Orange)">⚠️ High (Orange) - Severe Bleeding / Acute Fracture</option>
+            <option value="Moderate (Yellow)">🟡 Moderate (Yellow) - Respiratory Distress / High Fever</option>
+          </select>
+        </div>
+
+        <!-- GPS Pickup Address -->
+        <div class="form-group">
+          <label class="form-label">Current GPS Pickup Address</label>
+          <input type="text" id="sos-pickup-address" class="form-control" value="742 Evergreen Terrace, Sector 4, Metro Trauma Zone" required />
+        </div>
+
+        <!-- Target Trauma Hospital -->
+        <div class="form-group">
+          <label class="form-label">Target Trauma Center Hospital</label>
+          <select id="sos-hospital-select" class="form-control">
+            <option value="Apex Multi-Speciality Trauma Center">Apex Multi-Speciality Trauma Center (ICU Beds: 8 Available)</option>
+            <option value="Metro Emergency General Hospital">Metro Emergency General Hospital (ICU Beds: 4 Available)</option>
+            <option value="St. Jude Cardiac & Stroke Center">St. Jude Cardiac & Stroke Center (ICU Beds: 12 Available)</option>
+          </select>
+        </div>
+
+        <!-- Symptoms & Medical Notes -->
+        <div class="form-group">
+          <label class="form-label">Emergency Symptoms / Bystander Notes</label>
+          <textarea id="sos-description" class="form-control" rows="2" placeholder="Describe symptoms (e.g., sudden chest pain, shortness of breath, loss of consciousness)..."></textarea>
+        </div>
+
+        <!-- Action Button -->
+        <button type="submit" class="btn btn-danger w-full mt-2" style="padding: 0.85rem; font-size: 1rem; font-weight: 800;">
+          <i data-lucide="flame"></i> CONFIRM & DISPATCH AMBULANCE NOW
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     4. 📅 BOOK DOCTOR CONSULTATION MODAL
+     Patient can schedule an in-person or video consultation with specialists
+     ========================================================================== -->
+<div id="book-appointment-modal" class="modal-backdrop">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="calendar-plus"></i>
+        Book Medical Consultation
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeBookModal ? window.closeBookModal() : document.getElementById('book-appointment-modal').classList.remove('active')">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="book-appointment-form" onsubmit="window.handleBookAppointmentSubmit ? window.handleBookAppointmentSubmit(event) : event.preventDefault()">
+        <div class="form-group">
+          <label class="form-label">Specialist Doctor</label>
+          <select id="book-doctor-select" class="form-control" required>
+            <option value="Dr. Evelyn Vance (Cardiologist)">Dr. Evelyn Vance - Senior Cardiologist</option>
+            <option value="Dr. Marcus Chen (Neurologist)">Dr. Marcus Chen - Chief Neurologist</option>
+            <option value="Dr. Sarah Patel (Emergency Specialist)">Dr. Sarah Patel - Critical Care & Triage</option>
+            <option value="Dr. Rajesh Sharma (General Physician)">Dr. Rajesh Sharma - Internal Medicine</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Consultation Date</label>
+            <input type="date" id="book-date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Time Slot</label>
+            <select id="book-time" class="form-control" required>
+              <option value="10:00 AM">10:00 AM - 10:30 AM</option>
+              <option value="11:30 AM">11:30 AM - 12:00 PM</option>
+              <option value="02:00 PM">02:00 PM - 02:30 PM</option>
+              <option value="04:30 PM">04:30 PM - 05:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Consultation Mode</label>
+          <select id="book-type" class="form-control" required>
+            <option value="Video Telehealth">🩺 Video Telehealth (Encrypted Virtual Consultation)</option>
+            <option value="In-Person Clinic Visit">🏥 In-Person Hospital / Clinic Visit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Symptoms / Reason for Consultation</label>
+          <textarea id="book-symptoms" class="form-control" rows="2" placeholder="Briefly describe what issues you are experiencing..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="check"></i> Confirm & Book Appointment
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     5. 📝 DOCTOR ISSUE e-PRESCRIPTION MODAL
+     Doctor can create signed digital prescriptions with dosage & advice
+     ========================================================================== -->
+<div id="prescription-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 600px;">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="file-text"></i>
+        Generate Digital e-Prescription (Rx)
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="document.getElementById('prescription-modal').classList.remove('active')">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="create-prescription-form" onsubmit="window.handleCreatePrescription ? window.handleCreatePrescription(event) : event.preventDefault()">
+        <div class="form-group">
+          <label class="form-label">Select Patient</label>
+          <select id="rx-patient-select" class="form-control" required>
+            <option value="Alex Johnson">Alex Johnson (PID: PT-8921 | 28Y | O+)</option>
+            <option value="Maria Gonzalez">Maria Gonzalez (PID: PT-4102 | 34Y | A+)</option>
+            <option value="Robert Smith">Robert Smith (PID: PT-7399 | 52Y | B+)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Clinical Diagnosis</label>
+          <input type="text" id="rx-diagnosis" class="form-control" placeholder="e.g. Mild Hypertension / Acute Bronchitis" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Medicines & Dosage Schedule</label>
+          <textarea id="rx-medicines" class="form-control" rows="3" placeholder="1. Amoxicillin 500mg - 1 tablet 3x daily after meals (5 Days)&#10;2. Paracetamol 650mg - SOS when fever exceeds 100°F" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dietary & Clinical Advice</label>
+          <textarea id="rx-advice" class="form-control" rows="2" placeholder="Drink 3 liters of warm water daily. Avoid high sodium foods. Follow up in 7 days."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="check-circle-2"></i> Digitally Sign & Dispatch Rx
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     6. 💓 LOG & UPDATE PATIENT VITALS MODAL
+     ========================================================================== -->
+<div id="log-vitals-modal" class="modal-backdrop">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="activity"></i>
+        Log & Update Health Vitals
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeVitalsModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="log-vitals-form" onsubmit="window.handleLogVitalsSubmit(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Heart Rate (BPM)</label>
+            <input type="number" id="vital-heart-rate" class="form-control" placeholder="e.g. 72" min="30" max="220" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Pressure (mmHg)</label>
+            <input type="text" id="vital-blood-pressure" class="form-control" placeholder="e.g. 120/80" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Oxygen SpO2 (%)</label>
+            <input type="number" id="vital-spo2" class="form-control" placeholder="e.g. 99" min="50" max="100" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Glucose (mg/dL)</label>
+            <input type="number" id="vital-glucose" class="form-control" placeholder="e.g. 95" min="20" max="600" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Body Temperature</label>
+          <input type="text" id="vital-temperature" class="form-control" placeholder="e.g. 98.6°F" value="98.6°F" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="cloud-upload"></i> Sync Vitals to Cloud EHR
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     7. 👤 EDIT PROFILE & MEDICAL ID MODAL
+     ========================================================================== -->
+<div id="edit-profile-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 650px;">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="user-check"></i>
+        Edit Medical Profile & Contacts
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeEditProfileModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="edit-profile-form" onsubmit="window.handleEditProfileSubmit(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="profile-name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="profile-phone" class="form-control" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select id="profile-blood-group" class="form-control" required>
+              <option value="O+">O Positive (O+)</option>
+              <option value="O-">O Negative (O-)</option>
+              <option value="A+">A Positive (A+)</option>
+              <option value="A-">A Negative (A-)</option>
+              <option value="B+">B Positive (B+)</option>
+              <option value="B-">B Negative (B-)</option>
+              <option value="AB+">AB Positive (AB+)</option>
+              <option value="AB-">AB Negative (AB-)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age & Gender</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="number" id="profile-age" class="form-control" placeholder="Age" style="width: 40%;" />
+              <select id="profile-gender" class="form-control" style="width: 60%;">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Person</label>
+            <input type="text" id="profile-emergency-name" class="form-control" placeholder="e.g. Sarah Johnson (Spouse)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Phone</label>
+            <input type="tel" id="profile-emergency-phone" class="form-control" placeholder="+91 98765 11223" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Residential / GPS Address</label>
+          <input type="text" id="profile-address" class="form-control" placeholder="Address" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Known Allergies (Comma-separated)</label>
+          <input type="text" id="profile-allergies" class="form-control" placeholder="e.g. Penicillin, Peanuts, Sulfa Drugs" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chronic Conditions (Comma-separated)</label>
+          <input type="text" id="profile-conditions" class="form-control" placeholder="e.g. Hypertension, Mild Asthma" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="save"></i> Save Profile Updates
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     8. 👨‍⚕️ ADD SPECIALIST DOCTOR MODAL (Admin HQ)
+     ========================================================================== -->
+<div id="add-doctor-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 640px;">
+    <div class="modal-header" style="border-color: rgba(168, 85, 247, 0.35);">
+      <h3 class="card-title" style="color: #c084fc; display: flex; align-items: center; gap: 0.6rem;">
+        <i data-lucide="user-plus" style="color: #c084fc;"></i>
+        Register & Onboard Specialist Doctor
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeAddDoctorModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="add-doctor-form" onsubmit="window.handleAddDoctorSubmit(event)">
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="add-doc-name">Doctor Full Name *</label>
+            <input type="text" id="add-doc-name" class="form-control" placeholder="e.g. Dr. Rajesh Sharma, MD" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-doc-email">Email Address *</label>
+            <input type="email" id="add-doc-email" class="form-control" placeholder="doctor@mediresq.com" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="add-doc-phone">Phone Number *</label>
+            <input type="tel" id="add-doc-phone" class="form-control" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-doc-license">Medical License / Reg # *</label>
+            <input type="text" id="add-doc-license" class="form-control" placeholder="DOC-DL-98214" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="add-doc-spec">Specialization *</label>
+            <select id="add-doc-spec" class="form-control" required>
+              <option value="Cardiology & Interventional Care">Cardiology & Interventional Care</option>
+              <option value="Neurology & Stroke Specialist">Neurology & Stroke Specialist</option>
+              <option value="Critical Care & Trauma Surgery">Critical Care & Trauma Surgery</option>
+              <option value="Orthopedics & Joint Care">Orthopedics & Joint Care</option>
+              <option value="Pediatrics & Neonatal Care">Pediatrics & Neonatal Care</option>
+              <option value="Pulmonology & Respiratory Care">Pulmonology & Respiratory Care</option>
+              <option value="General Medicine & Internal Health">General Medicine & Internal Health</option>
+              <option value="Oncology & Cancer Therapy">Oncology & Cancer Therapy</option>
+              <option value="Dermatology & Cosmetology">Dermatology & Cosmetology</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-doc-hospital">Hospital Affiliation</label>
+            <select id="add-doc-hospital" class="form-control">
+              <option value="Apex Multi-Speciality Trauma Center">Apex Multi-Speciality Trauma Center</option>
+              <option value="Metro Emergency General Hospital">Metro Emergency General Hospital</option>
+              <option value="St. Jude Cardiac & Stroke Center">St. Jude Cardiac & Stroke Center</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="add-doc-fee">Consultation Fee ($)</label>
+            <input type="number" id="add-doc-fee" class="form-control" placeholder="120" value="120" min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-doc-exp">Experience (Yrs)</label>
+            <input type="number" id="add-doc-exp" class="form-control" placeholder="8" value="8" min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-doc-qual">Degrees</label>
+            <input type="text" id="add-doc-qual" class="form-control" placeholder="MBBS, MD" value="MBBS, MD" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="add-doc-pass">Portal Initial Password *</label>
+          <input type="password" id="add-doc-pass" class="form-control" placeholder="Temporary password for doctor login" value="Doctor@123" required minlength="6" />
+        </div>
+
+        <button type="submit" id="btn-save-doc" class="btn btn-primary w-full mt-3" style="background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); border: none; padding: 0.85rem; font-weight: 700; font-size: 1rem; cursor: pointer;">
+          <i data-lucide="check-circle-2"></i> Register & Verify Specialist Doctor
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     9. 🔍 DOCTOR DOSSIER & LIVE CONSULTATION QUEUE MODAL (Admin HQ)
+     ========================================================================== -->
+<div id="doctor-details-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 800px;">
+    <div class="modal-header" style="border-color: rgba(168, 85, 247, 0.35);">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <img id="doc-modal-avatar" src="" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);" />
+        <div>
+          <h3 id="doc-modal-name" class="card-title" style="color: #c084fc; font-size: 1.15rem; margin-bottom: 0.15rem;">
+            Doctor Details
+          </h3>
+          <span id="doc-modal-spec-badge" class="badge badge-info" style="font-size: 0.75rem;">Cardiology</span>
+        </div>
+      </div>
+      <button class="btn btn-icon btn-sm" onclick="window.closeDoctorDetailsModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="doc-modal-body" style="max-height: 75vh; overflow-y: auto;">
+      <!-- Content populated dynamically by window.viewDoctorDetails(id) -->
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     10. ✏️ EDIT DOCTOR CREDENTIALS MODAL (Admin HQ)
+     ========================================================================== -->
+<div id="edit-doctor-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 640px;">
+    <div class="modal-header" style="border-color: rgba(168, 85, 247, 0.35);">
+      <h3 class="card-title" style="color: #c084fc; display: flex; align-items: center; gap: 0.6rem;">
+        <i data-lucide="edit-3" style="color: #c084fc;"></i>
+        Edit Specialist Credentials & Privileges
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeEditDoctorModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="edit-doctor-form" onsubmit="window.handleEditDoctorSubmit(event)">
+        <input type="hidden" id="edit-doc-id" />
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-doc-name">Doctor Full Name *</label>
+            <input type="text" id="edit-doc-name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-doc-phone">Phone Number *</label>
+            <input type="tel" id="edit-doc-phone" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-doc-spec">Specialization *</label>
+            <select id="edit-doc-spec" class="form-control" required>
+              <option value="Cardiology & Interventional Care">Cardiology & Interventional Care</option>
+              <option value="Neurology & Stroke Specialist">Neurology & Stroke Specialist</option>
+              <option value="Critical Care & Trauma Surgery">Critical Care & Trauma Surgery</option>
+              <option value="Orthopedics & Joint Care">Orthopedics & Joint Care</option>
+              <option value="Pediatrics & Neonatal Care">Pediatrics & Neonatal Care</option>
+              <option value="Pulmonology & Respiratory Care">Pulmonology & Respiratory Care</option>
+              <option value="General Medicine & Internal Health">General Medicine & Internal Health</option>
+              <option value="Oncology & Cancer Therapy">Oncology & Cancer Therapy</option>
+              <option value="Dermatology & Cosmetology">Dermatology & Cosmetology</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-doc-hospital">Hospital Affiliation</label>
+            <select id="edit-doc-hospital" class="form-control">
+              <option value="Apex Multi-Speciality Trauma Center">Apex Multi-Speciality Trauma Center</option>
+              <option value="Metro Emergency General Hospital">Metro Emergency General Hospital</option>
+              <option value="St. Jude Cardiac & Stroke Center">St. Jude Cardiac & Stroke Center</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="edit-doc-fee">Consultation Fee ($)</label>
+            <input type="number" id="edit-doc-fee" class="form-control" required min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-doc-exp">Experience (Yrs)</label>
+            <input type="number" id="edit-doc-exp" class="form-control" required min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-doc-license">License #</label>
+            <input type="text" id="edit-doc-license" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="grid-2 mt-2 mb-3">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; background: var(--bg-surface); padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <input type="checkbox" id="edit-doc-verified" style="width: 18px; height: 18px; accent-color: var(--primary);" />
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">✓ Verified Specialist</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; background: var(--bg-surface); padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <input type="checkbox" id="edit-doc-oncall" style="width: 18px; height: 18px; accent-color: var(--emergency);" />
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--emergency);">🚨 Emergency On-Call Duty</span>
+          </label>
+        </div>
+
+        <button type="submit" id="btn-update-doc" class="btn btn-primary w-full" style="background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); border: none; padding: 0.85rem; font-weight: 700; font-size: 1rem; cursor: pointer;">
+          <i data-lucide="check"></i> Save Doctor Updates to Registry
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     11. 🔍 PATIENT EHR MASTER DOSSIER MODAL (Admin HQ)
+     ========================================================================== -->
+<div id="patient-details-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 850px;">
+    <div class="modal-header" style="border-color: rgba(0, 212, 199, 0.35);">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <img id="pat-modal-avatar" src="" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);" />
+        <div>
+          <h3 id="pat-modal-name" class="card-title text-cyan" style="font-size: 1.2rem; margin-bottom: 0.15rem;">
+            Patient EHR Dossier
+          </h3>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <span id="pat-modal-blood-badge" class="badge badge-danger" style="font-size: 0.75rem;">O+</span>
+            <span id="pat-modal-id-badge" class="text-xs text-muted" style="font-family: monospace;">#user-patient-1</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-icon btn-sm" onclick="window.closePatientDetailsModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="pat-modal-body" style="max-height: 75vh; overflow-y: auto;">
+      <!-- Content populated dynamically by window.viewPatientDetails(id) -->
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     12. 👤 REGISTER NEW PATIENT MODAL (Admin HQ)
+     ========================================================================== -->
+<div id="add-patient-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 650px;">
+    <div class="modal-header" style="border-color: rgba(0, 212, 199, 0.35);">
+      <h3 class="card-title text-cyan" style="display: flex; align-items: center; gap: 0.6rem;">
+        <i data-lucide="user-plus"></i>
+        Onboard New Patient to EHR Master Directory
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeAddPatientModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="add-patient-form" onsubmit="window.handleAddPatientSubmit(event)">
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="add-pat-name" class="form-control" placeholder="e.g. Maria Gonzalez" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" id="add-pat-email" class="form-control" placeholder="patient@mediresq.com" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input type="tel" id="add-pat-phone" class="form-control" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Group *</label>
+            <select id="add-pat-blood" class="form-control" required>
+              <option value="O+">O Positive (O+)</option>
+              <option value="O-">O Negative (O-)</option>
+              <option value="A+">A Positive (A+)</option>
+              <option value="A-">A Negative (A-)</option>
+              <option value="B+">B Positive (B+)</option>
+              <option value="B-">B Negative (B-)</option>
+              <option value="AB+">AB Positive (AB+)</option>
+              <option value="AB-">AB Negative (AB-)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age & Gender</label>
+            <div style="display: flex; gap: 0.25rem;">
+              <input type="number" id="add-pat-age" class="form-control" placeholder="Age" value="28" style="width: 45%;" />
+              <select id="add-pat-gender" class="form-control" style="width: 55%;">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Person</label>
+            <input type="text" id="add-pat-em-name" class="form-control" placeholder="e.g. Carlos Gonzalez (Spouse)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Phone</label>
+            <input type="tel" id="add-pat-em-phone" class="form-control" placeholder="+91 98765 11223" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Residential / GPS Address</label>
+          <input type="text" id="add-pat-address" class="form-control" placeholder="e.g. 142 Skyline Towers, Sector 12, Metro" value="Sector 12, Metro Area" />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Known Allergies (Comma-separated)</label>
+            <input type="text" id="add-pat-allergies" class="form-control" placeholder="e.g. Penicillin, Peanuts" value="Penicillin" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chronic Conditions</label>
+            <input type="text" id="add-pat-conditions" class="form-control" placeholder="e.g. Hypertension, Asthma" value="Hypertension" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Portal Initial Password *</label>
+          <input type="password" id="add-pat-pass" class="form-control" value="Patient@123" required minlength="6" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.85rem; font-weight: 700; font-size: 1rem;">
+          <i data-lucide="check-circle-2"></i> Register & Create Master EHR File
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     13. ✏️ EDIT PATIENT MEDICAL RECORD MODAL (Admin HQ)
+     ========================================================================== -->
+<div id="edit-patient-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 650px;">
+    <div class="modal-header" style="border-color: rgba(0, 212, 199, 0.35);">
+      <h3 class="card-title text-cyan" style="display: flex; align-items: center; gap: 0.6rem;">
+        <i data-lucide="edit-3"></i>
+        Update Patient Medical Record & Contacts
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeEditPatientModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="edit-patient-form" onsubmit="window.handleEditPatientSubmit(event)">
+        <input type="hidden" id="edit-pat-id" />
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="edit-pat-name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input type="tel" id="edit-pat-phone" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">Blood Group *</label>
+            <select id="edit-pat-blood" class="form-control" required>
+              <option value="O+">O Positive (O+)</option>
+              <option value="O-">O Negative (O-)</option>
+              <option value="A+">A Positive (A+)</option>
+              <option value="A-">A Negative (A-)</option>
+              <option value="B+">B Positive (B+)</option>
+              <option value="B-">B Negative (B-)</option>
+              <option value="AB+">AB Positive (AB+)</option>
+              <option value="AB-">AB Negative (AB-)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age</label>
+            <input type="number" id="edit-pat-age" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select id="edit-pat-gender" class="form-control">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Person</label>
+            <input type="text" id="edit-pat-em-name" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Phone</label>
+            <input type="tel" id="edit-pat-em-phone" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Residential Address</label>
+          <input type="text" id="edit-pat-address" class="form-control" />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Known Allergies (Comma-separated)</label>
+            <input type="text" id="edit-pat-allergies" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chronic Conditions</label>
+            <input type="text" id="edit-pat-conditions" class="form-control" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.85rem; font-weight: 700; font-size: 1rem;">
+          <i data-lucide="save"></i> Save Updates to EHR File
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     14. 📋 OFFICIAL PRINTABLE DIGITAL PRESCRIPTION (Rx) MODAL (Admin HQ)
+     ========================================================================== -->
+<div id="view-prescription-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 780px;">
+    <div class="modal-header" style="border-color: rgba(0, 212, 199, 0.35);">
+      <h3 class="card-title text-cyan" style="display: flex; align-items: center; gap: 0.6rem;">
+        <i data-lucide="file-text"></i>
+        Official Digital Medical Prescription (Rx)
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="document.getElementById('view-prescription-modal').classList.remove('active')" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="view-prescription-content">
+      <!-- Injected dynamically by window.openPrescriptionViewModal -->
+    </div>
+    <div class="modal-footer flex-between">
+      <span class="text-xs text-muted" style="display: flex; align-items: center; gap: 0.4rem;">
+        <i data-lucide="shield-check" class="text-green"></i>
+        Digitally Signed • HL7 / FHIR Clinical Data Standard Compliant
+      </span>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('view-prescription-modal').classList.remove('active')">
+          Close
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">
+          <i data-lucide="printer"></i> Print Official Rx
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     15. 🔊 EMERGENCY DISPATCH SIREN AUDIO ELEMENT
+     Plays authentic emergency sirens on incoming dispatch alert
+     ========================================================================== -->
+<audio id="siren-audio" preload="none"></audio>
+
+

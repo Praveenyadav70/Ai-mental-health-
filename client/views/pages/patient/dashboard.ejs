@@ -1,0 +1,137 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Patient Dashboard (views/pages/patient/dashboard.ejs)
+     [SIH Presentation Highlights]:
+     - Live Patient Vitals Telemetry (Heart Rate, SpO2, BP, Glucose)
+     - Real-Time Emergency SOS Ambulance Dispatch Banner
+     - Instant Specialist Consultation Booking
+     ========================================================================== -->
+
+<!-- Top Welcome Header -->
+<div class="flex-between mb-4" style="flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Welcome back, <span class="text-cyan">Alex Johnson</span>
+    </h1>
+    <p class="text-muted text-sm">
+      Patient ID: <span style="font-family: monospace; color: var(--text-main);">user-patient-1</span> | 
+      Blood Group: <strong class="text-red">O+</strong> | 
+      Allergies: <span class="badge badge-danger">Penicillin, Peanuts</span>
+    </p>
+  </div>
+  <div style="display: flex; gap: 0.75rem;">
+    <button class="btn btn-secondary btn-sm" onclick="window.appState.setActiveView('book-appointment')">
+      <i data-lucide="calendar-plus"></i> Book Consultation
+    </button>
+    <button class="btn-sos btn-sm" onclick="window.openSosModal()">
+      <i data-lucide="siren"></i> Request Ambulance
+    </button>
+  </div>
+</div>
+
+<!-- Active Emergency Radar Banner (Rendered when SOS is Active) -->
+<div id="patient-active-sos-banner" class="card mb-4" style="background: rgba(255, 59, 48, 0.12); border-color: rgba(255, 59, 48, 0.4); box-shadow: var(--shadow-emergency);">
+  <div class="flex-between" style="flex-wrap: wrap; gap: 1rem;">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--emergency); display: flex; align-items: center; justify-content: center; animation: pulse-glow 1s infinite;">
+        <i data-lucide="siren" style="color: #fff; width: 24px; height: 24px;"></i>
+      </div>
+      <div>
+        <div style="font-weight: 800; font-size: 1.1rem; color: var(--emergency);">
+          🚨 ACTIVE AMBULANCE DISPATCH - ETA 4 MINS
+        </div>
+        <div class="text-sm" style="color: #FFA19B;">
+          Driver: <strong>Capt. David Miller</strong> (DL-01-EM-9921) is en route with ACLS life support equipment.
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-danger btn-sm" onclick="window.appState.setActiveView('ambulance-request')">
+      <i data-lucide="navigation"></i> Open Live Radar Map
+    </button>
+  </div>
+</div>
+
+<!-- Health Vitals Telemetry Grid -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-icon red"><i data-lucide="heart"></i></div>
+    <div>
+      <div class="stat-val">72 <span class="text-xs text-muted">BPM</span></div>
+      <div class="stat-label">Resting Heart Rate</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon cyan"><i data-lucide="activity"></i></div>
+    <div>
+      <div class="stat-val">120/80 <span class="text-xs text-muted">mmHg</span></div>
+      <div class="stat-label">Blood Pressure</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green"><i data-lucide="droplet"></i></div>
+    <div>
+      <div class="stat-val">99 <span class="text-xs text-muted">%</span></div>
+      <div class="stat-label">Oxygen SpO2</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon yellow"><i data-lucide="zap"></i></div>
+    <div>
+      <div class="stat-val">94 <span class="text-xs text-muted">mg/dL</span></div>
+      <div class="stat-label">Fasting Glucose</div>
+    </div>
+  </div>
+</div>
+
+<!-- Dual Column Overview: Upcoming Consultations & e-Prescriptions -->
+<div class="grid-2 mt-4">
+  
+  <!-- Upcoming Consultations Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title text-cyan">
+        <i data-lucide="calendar"></i> Next Telehealth Consultation
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="window.appState.setActiveView('appointment-history')">View All</button>
+    </div>
+    <div class="card" style="background: rgba(10, 31, 37, 0.6); padding: 1rem; border-color: rgba(0, 212, 199, 0.2);">
+      <div class="flex-between mb-2">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=120" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--info);" alt="Doctor" />
+          <div>
+            <div style="font-weight: 700; font-size: 0.95rem;">Dr. Evelyn Vance, MD</div>
+            <div class="text-xs text-muted">Cardiology & Interventional Care</div>
+          </div>
+        </div>
+        <span class="badge badge-success">Confirmed</span>
+      </div>
+      <div class="flex-between mt-3 pt-2" style="border-top: 1px solid var(--border-color); font-size: 0.85rem;">
+        <span class="text-muted"><i data-lucide="clock" style="width: 14px; height: 14px; display: inline-block;"></i> Today, 04:30 PM</span>
+        <button class="btn btn-primary btn-sm" onclick="window.videoModal.open('apt-1')">
+          <i data-lucide="video"></i> Launch Video Room
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Digital Prescription Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title text-cyan">
+        <i data-lucide="file-text"></i> Active Digital Prescription (Rx)
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="window.appState.setActiveView('prescriptions')">All Rx</button>
+    </div>
+    <div class="card" style="background: rgba(10, 31, 37, 0.6); padding: 1rem; border-color: rgba(0, 212, 199, 0.2);">
+      <div style="font-weight: 700; font-size: 0.95rem; color: var(--primary);">
+        Essential Hypertension (Stage 1)
+      </div>
+      <div class="text-xs text-muted mb-2">Prescribed by Dr. Evelyn Vance, MD | Valid until Jun 2025</div>
+      <div class="text-sm mt-2" style="background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: var(--radius-sm);">
+        💊 <strong>Telmisartan 40mg</strong> - 1 Tab Daily (Morning after meals)<br/>
+        💊 <strong>Rosuvastatin 10mg</strong> - 1 Tab at Bedtime
+      </div>
+    </div>
+  </div>
+
+</div>

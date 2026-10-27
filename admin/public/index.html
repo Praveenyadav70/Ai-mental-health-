@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDIRESQ - Health & Emergency Cloud Platform</title>
+  <meta name="description" content="AI-Powered Real-time Emergency Health Cloud, SOS Ambulance Dispatch, Telehealth and EHR Platform" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- App Shell Container -->
+  <div id="app-container">
+
+    <!-- Broadcast System Banner -->
+    <div id="broadcast-banner" class="broadcast-banner" style="display: none;">
+      <span class="pulse-dot"></span>
+      <span id="broadcast-text">All trauma center emergency lines and ACLS fleet GPS beacons are operational.</span>
+    </div>
+
+    <!-- Navigation Bar Container -->
+    <header id="navbar-container"></header>
+
+    <!-- Main Layout: Sidebar + Dynamic Content -->
+    <div class="main-layout">
+      <!-- Sidebar Drawer -->
+      <aside id="sidebar-container" class="sidebar"></aside>
+
+      <!-- Dynamic Page Content -->
+      <main id="main-content">
+        <!-- Rendered dynamically by JavaScript router -->
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ================= GLOBAL MODALS ================= -->
+
+  <!-- 🚨 INCOMING DRIVER / PARAMEDIC SIREN EMERGENCY MODAL -->
+  <div id="emergency-dispatch-modal" class="modal-backdrop">
+    <div class="modal-dialog siren-modal">
+      <div class="modal-header" style="background: rgba(255, 59, 48, 0.15); border-color: rgba(255, 59, 48, 0.3);">
+        <h3 class="card-title text-red">
+          <i data-lucide="siren" class="text-red"></i>
+          CRITICAL EMERGENCY DISPATCH ALERT
+        </h3>
+        <button class="btn btn-icon btn-sm" onclick="window.emergencyModal.close()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="emergency-modal-content">
+        <!-- Injected dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.emergencyModal.close()">Decline</button>
+        <button class="btn btn-danger" id="btn-accept-dispatch" onclick="window.emergencyModal.acceptEmergency()">
+          <i data-lucide="check-circle-2"></i> Accept & Navigate
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🩺 TELEHEALTH VIDEO CONSULTATION ROOM MODAL -->
+  <div id="video-call-modal" class="modal-backdrop">
+    <div class="modal-dialog" style="max-width: 850px;">
+      <div class="modal-header">
+        <h3 class="card-title text-cyan">
+          <i data-lucide="video"></i>
+          MEDIRESQ Telehealth Encrypted Room
+        </h3>
+        <button class="btn btn-icon btn-sm" onclick="window.videoModal.close()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="video-modal-content">
+        <!-- Injected dynamically -->
+      </div>
+      <div class="modal-footer flex-between">
+        <span class="text-xs text-muted">
+          <i data-lucide="shield-check" class="text-green" style="width: 14px; height: 14px; display: inline-block;"></i>
+          HIPAA & HL7 End-to-End Encrypted Session
+        </span>
+        <button class="btn btn-danger btn-sm" onclick="window.videoModal.close()">
+          <i data-lucide="phone-off"></i> End Call
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🚑 INSTANT SOS EMERGENCY MODAL -->
+  <div id="sos-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header" style="border-color: rgba(255, 59, 48, 0.3);">
+        <h3 class="card-title text-red">
+          <i data-lucide="alert-triangle"></i>
+          Trigger Immediate Ambulance Dispatch
+        </h3>
+        <button class="btn btn-icon btn-sm" onclick="window.closeSosModal()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="sos-form" onsubmit="window.handleSosSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Patient Name & Phone</label>
+            <div class="grid-2">
+              <input type="text" id="sos-patient-name" class="form-control" placeholder="Full Name" required />
+              <input type="tel" id="sos-patient-phone" class="form-control" placeholder="+1 (555) 000-0000" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Triage Severity Level</label>
+            <select id="sos-severity" class="form-control" required>
+              <option value="Critical (Red)">🚨 Critical (Red) - Cardiac / Trauma / Stroke</option>
+              <option value="High (Orange)">⚠️ High (Orange) - Severe Bleeding / Fracture</option>
+              <option value="Moderate (Yellow)">🟡 Moderate (Yellow) - Respiratory Distress</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current GPS Pickup Address</label>
+            <input type="text" id="sos-pickup-address" class="form-control" value="742 Evergreen Terrace, Sector 4, Metro" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Trauma Center Hospital</label>
+            <select id="sos-hospital-select" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emergency Symptoms / Medical Notes</label>
+            <textarea id="sos-description" class="form-control" rows="2" placeholder="Briefly describe what happened (e.g. chest pain, unconsciousness)..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger w-full mt-2" style="padding: 0.85rem; font-size: 1rem;">
+            <i data-lucide="flame"></i> CONFIRM & DISPATCH AMBULANCE NOW
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Siren Element for Emergency Alerts -->
+  <audio id="siren-audio" preload="none"></audio>
+
+  <!-- Application Pure JavaScript Modules -->
+  <script src="./js/api.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/components/navbar.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/emergencyModal.js"></script>
+  <script src="./js/components/videoCallModal.js"></script>
+  <script src="./js/pages/auth.js"></script>
+  <script src="./js/pages/patient.js"></script>
+  <script src="./js/pages/doctor.js"></script>
+  <script src="./js/pages/driver.js"></script>
+  <script src="./js/pages/admin.js"></script>
+  <script src="./js/app.js"></script>
+
+</body>
+</html>

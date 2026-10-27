@@ -1,0 +1,50 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Paramedic Fleet & Medical Equipment Telemetry
+     (views/pages/driver/fleet.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Ambulance Fleet & Equipment Checklist
+    </h1>
+    <p class="text-muted text-sm">Advanced Life Support (ALS/ACLS) readiness certification</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  
+  <div class="card">
+    <div class="card-title text-cyan mb-3">
+      <i data-lucide="shield-check"></i> Life Support On-Board Equipment
+    </div>
+    <ul class="text-sm" style="list-style: none; line-height: 2;">
+      <li>✅ <strong>Biphasic Automated External Defibrillator (AED):</strong> Tested & Ready</li>
+      <li>✅ <strong>Transport Ventilator & Suction Unit:</strong> 100% Calibrated</li>
+      <li>✅ <strong>Emergency Cardiac Drug Kit (Epinephrine, Atropine, Amiodarone):</strong> Stocked</li>
+      <li>✅ <strong>Cervical Collars & Spinal Immobilization Board:</strong> Inspected</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title text-cyan mb-3">
+      <i data-lucide="truck"></i> Vehicle Maintenance & Fuel Telemetry
+    </div>
+    <div style="background: rgba(10,31,37,0.6); padding: 1rem; border-radius: var(--radius-sm);">
+      <div class="flex-between mb-2">
+        <span class="text-xs text-muted">DIESEL FUEL TANK:</span>
+        <strong class="text-green">86% (420 KM Range)</strong>
+      </div>
+      <div class="flex-between mb-2">
+        <span class="text-xs text-muted">TIRE PRESSURE (ALL 4):</span>
+        <strong class="text-green">36 PSI (Optimal)</strong>
+      </div>
+      <div class="flex-between">
+        <span class="text-xs text-muted">SIREN & STROBE LIGHTBAR:</span>
+        <strong class="text-green">Active</strong>
+      </div>
+    </div>
+  </div>
+
+</div>

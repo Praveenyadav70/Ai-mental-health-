@@ -1,0 +1,42 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Doctor Patient EHR Lookup
+     (views/pages/doctor/patient_records.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Patient EHR Records Directory
+    </h1>
+    <p class="text-muted text-sm">Review longitudinal health history, vitals, diagnostic labs and chronic alerts</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Age / Gender</th>
+          <th>Blood Group</th>
+          <th>Allergies & Critical Notes</th>
+          <th>Latest Vitals</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Alex Johnson</div>
+            <div class="text-xs text-muted">PID: user-patient-1</div>
+          </td>
+          <td>34Y / Male</td>
+          <td><strong class="text-red">O+</strong></td>
+          <td><span class="badge badge-danger">Penicillin, Peanuts</span></td>
+          <td><span class="text-green">BP: 120/80 • HR: 72 bpm</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

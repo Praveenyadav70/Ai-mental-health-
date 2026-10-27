@@ -1,0 +1,78 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Patient Appointments & Consultation History
+     (views/pages/patient/appointments.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      My Medical Consultations
+    </h1>
+    <p class="text-muted text-sm">Manage scheduled video telehealth sessions and hospital visits</p>
+  </div>
+  <button class="btn btn-primary btn-sm" onclick="window.appState.setActiveView('book-appointment')">
+    <i data-lucide="calendar-plus"></i> Book New Consultation
+  </button>
+</div>
+
+<!-- Appointments Table Card -->
+<div class="card">
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Doctor & Specialization</th>
+          <th>Date & Time</th>
+          <th>Consultation Mode</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Dr. Evelyn Vance, MD</div>
+            <div class="text-xs text-muted">Cardiology & Interventional Care</div>
+          </td>
+          <td>
+            <div style="font-weight: 600;">Today</div>
+            <div class="text-xs text-muted">04:30 PM</div>
+          </td>
+          <td>
+            <span class="badge badge-info"><i data-lucide="video" style="width: 12px; height: 12px; display: inline-block;"></i> Video Telehealth</span>
+          </td>
+          <td>
+            <span class="badge badge-success">Confirmed</span>
+          </td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="window.videoModal.open('apt-1')">
+              <i data-lucide="video"></i> Join Room
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Dr. Marcus Thorne, MD</div>
+            <div class="text-xs text-muted">Neurology & Stroke Specialist</div>
+          </td>
+          <td>
+            <div style="font-weight: 600;">Feb 10, 2025</div>
+            <div class="text-xs text-muted">11:00 AM</div>
+          </td>
+          <td>
+            <span class="badge badge-secondary">In-Person Clinic</span>
+          </td>
+          <td>
+            <span class="badge badge-info">Completed</span>
+          </td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="alert('Viewing prescription summary for past visit')">
+              <i data-lucide="file-text"></i> View Rx
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

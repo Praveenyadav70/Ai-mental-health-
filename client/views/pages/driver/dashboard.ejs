@@ -1,0 +1,107 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Paramedic Ambulance Driver Cockpit HUD
+     (views/pages/driver/dashboard.ejs)
+     [SIH Presentation Highlights]:
+     - Active Dispatch Emergency Siren HUD
+     - Real-Time Turn-by-Turn GPS Radar Navigation
+     - Patient En-Route Vitals Stream & Hospital Bed Reservation
+     ========================================================================== -->
+
+<div class="flex-between mb-4" style="flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Paramedic Dispatch Cockpit HUD
+    </h1>
+    <p class="text-muted text-sm">
+      Driver: <strong class="text-warning">Capt. David Miller</strong> • 
+      Unit: <strong style="font-family: monospace;">DL-01-EM-9921</strong> (ACLS Ambulance 01)
+    </p>
+  </div>
+  <div style="display: flex; gap: 0.75rem;">
+    <button class="btn btn-danger btn-sm" onclick="window.emergencyModal.open()">
+      <i data-lucide="siren"></i> Simulate Siren Dispatch Alert
+    </button>
+  </div>
+</div>
+
+<!-- Active Emergency Mission Alert Card -->
+<div class="card mb-4" style="background: rgba(255, 59, 48, 0.1); border-color: rgba(255, 59, 48, 0.4); box-shadow: var(--shadow-emergency);">
+  <div class="flex-between mb-3">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--emergency); display: flex; align-items: center; justify-content: center; animation: pulse-glow 1s infinite;">
+        <i data-lucide="siren" style="color: #fff; width: 26px; height: 26px;"></i>
+      </div>
+      <div>
+        <span class="badge badge-danger">ACTIVE CRITICAL DISPATCH • CODE RED</span>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-top: 2px;">
+          Patient: Alex Johnson (Age 34 • Male)
+        </h2>
+        <div class="text-sm" style="color: #FFA19B;">
+          <strong>Pickup Address:</strong> 742 Evergreen Terrace, Sector 4, Metro (1.8 KM Remaining)
+        </div>
+      </div>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 1.8rem; font-weight: 800; color: var(--emergency);">ETA 4 MINS</div>
+      <div class="text-xs text-muted">Estimated Arrival</div>
+    </div>
+  </div>
+
+  <div class="grid-2 pt-3" style="border-top: 1px solid rgba(255,59,48,0.2);">
+    <div>
+      <div class="text-xs text-muted mb-1">CHIEF REPORTED SYMPTOMS:</div>
+      <div class="text-sm">Sudden crushing chest pain, shortness of breath, diaphoresis.</div>
+    </div>
+    <div>
+      <div class="text-xs text-muted mb-1">TARGET TRAUMA FACILITY:</div>
+      <div class="text-sm"><strong>Apex Multi-Speciality Trauma Center</strong> (ICU Bed Reserved)</div>
+    </div>
+  </div>
+
+  <div class="mt-3 flex-between">
+    <button class="btn btn-secondary btn-sm" onclick="alert('Calling Dispatch Control: +91 11 2345 6789')">
+      <i data-lucide="phone"></i> Call Emergency Dispatch Control
+    </button>
+    <div style="display: flex; gap: 0.5rem;">
+      <button class="btn btn-secondary btn-sm" onclick="alert('Arrived at scene! Commencing patient onboard triage.')">
+        <i data-lucide="map-pin"></i> Mark Arrived
+      </button>
+      <button class="btn btn-danger btn-sm" onclick="alert('Completing transport to trauma center...')">
+        <i data-lucide="check-circle-2"></i> Handover to Trauma Center
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Vehicle Status & Oxygen Telemetry -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-icon green"><i data-lucide="wind"></i></div>
+    <div>
+      <div class="stat-val">1800 <span class="text-xs text-muted">PSI</span></div>
+      <div class="stat-label">Main Oxygen Cylinder</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon cyan"><i data-lucide="battery-charging"></i></div>
+    <div>
+      <div class="stat-val">98%</div>
+      <div class="stat-label">Defibrillator Battery</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon yellow"><i data-lucide="gauge"></i></div>
+    <div>
+      <div class="stat-val">58 <span class="text-xs text-muted">km/h</span></div>
+      <div class="stat-label">Vehicle Transit Speed</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon red"><i data-lucide="navigation"></i></div>
+    <div>
+      <div class="stat-val">Online</div>
+      <div class="stat-label">GPS Beacon Stream</div>
+    </div>
+  </div>
+</div>

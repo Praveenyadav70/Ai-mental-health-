@@ -1,0 +1,89 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Search Specialists & Book Telehealth
+     (views/pages/patient/search_doctors.ejs)
+     [SIH Presentation]: Doctor directory, specialty filters, 1-click video lobby booking
+     ========================================================================== -->
+
+<div class="flex-between mb-4" style="flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Find Verified Medical Specialists
+    </h1>
+    <p class="text-muted text-sm">Consult top cardiologists, neurologists, emergency physicians & pediatricians</p>
+  </div>
+  <div style="display: flex; gap: 0.75rem;">
+    <input type="text" id="doctor-search-input" class="form-control" placeholder="Search doctor by name or specialty..." style="min-width: 260px;" />
+  </div>
+</div>
+
+<!-- Doctor Specialty Cards Grid -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+  
+  <!-- Doctor 1: Dr. Evelyn Vance (Cardiologist) -->
+  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <div class="flex-between mb-3">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=140" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--info);" alt="Doctor" />
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem;">Dr. Evelyn Vance, MD, FACC</div>
+            <div class="text-xs text-cyan" style="font-weight: 600;">Cardiology & Interventional Care</div>
+            <div class="text-xs text-muted">14+ Years Experience • AIIMS Alum</div>
+          </div>
+        </div>
+        <span class="badge badge-success">Available Today</span>
+      </div>
+      <p class="text-xs text-muted mb-3" style="line-height: 1.5;">
+        Specializing in acute coronary syndromes, preventive cardiac care, and remote ECG tele-monitoring.
+      </p>
+      <div class="flex-between text-xs" style="background: rgba(10,31,37,0.6); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+        <span>⭐ <strong>4.9</strong> (148 Reviews)</span>
+        <span>🏥 Apex Trauma Hospital</span>
+        <span>Fee: <strong>₹800 / $120</strong></span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+      <button class="btn btn-secondary btn-sm" onclick="window.videoModal.open('apt-1')">
+        <i data-lucide="video"></i> Instant Telehealth
+      </button>
+      <button class="btn btn-primary btn-sm" onclick="window.appState.setActiveView('book-appointment')">
+        <i data-lucide="calendar"></i> Book Slot
+      </button>
+    </div>
+  </div>
+
+  <!-- Doctor 2: Dr. Marcus Thorne (Neurology) -->
+  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <div class="flex-between mb-3">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=140" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--info);" alt="Doctor" />
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem;">Dr. Marcus Thorne, MD, PhD</div>
+            <div class="text-xs text-cyan" style="font-weight: 600;">Neurology & Stroke Specialist</div>
+            <div class="text-xs text-muted">18+ Years Experience • Johns Hopkins</div>
+          </div>
+        </div>
+        <span class="badge badge-success">Online</span>
+      </div>
+      <p class="text-xs text-muted mb-3" style="line-height: 1.5;">
+        Lead Neurologist dedicated to migraine management, stroke rehab protocols, and neuro-critical care.
+      </p>
+      <div class="flex-between text-xs" style="background: rgba(10,31,37,0.6); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+        <span>⭐ <strong>4.95</strong> (210 Reviews)</span>
+        <span>🏥 Metro Emergency Hospital</span>
+        <span>Fee: <strong>₹1000 / $150</strong></span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+      <button class="btn btn-secondary btn-sm" onclick="window.videoModal.open('apt-2')">
+        <i data-lucide="video"></i> Instant Telehealth
+      </button>
+      <button class="btn btn-primary btn-sm" onclick="window.appState.setActiveView('book-appointment')">
+        <i data-lucide="calendar"></i> Book Slot
+      </button>
+    </div>
+  </div>
+
+</div>

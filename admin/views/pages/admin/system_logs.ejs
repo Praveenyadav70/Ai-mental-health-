@@ -1,0 +1,21 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: System Audit Logs & Telemetry Cloud Monitor
+     (views/pages/admin/system_logs.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      System Audit Logs & Cloud Sync Stream
+    </h1>
+    <p class="text-muted text-sm">Real-time telemetry pings, database sync logs, and dispatch audit trails</p>
+  </div>
+</div>
+
+<div class="card" style="font-family: monospace; font-size: 0.85rem; background: #051418; border-color: rgba(0, 212, 199, 0.2);">
+  <div style="color: var(--primary); margin-bottom: 0.5rem;">[2025-02-25T10:00:01Z] 🟢 CLOUD_INIT: Firebase Realtime Database connected to medireq-be8e9</div>
+  <div style="color: var(--success); margin-bottom: 0.5rem;">[2025-02-25T10:00:15Z] 📡 TELEMETRY_SYNC: Ambulance DL-01-EM-9921 GPS beacon pinged (Lat: 28.6180, Lng: 77.2120)</div>
+  <div style="color: var(--warning); margin-bottom: 0.5rem;">[2025-02-25T10:00:40Z] 🚨 SOS_DISPATCH: Emergency alert issued for Sector 4 Metro Zone (ETA 4 Mins)</div>
+  <div style="color: var(--info); margin-bottom: 0.5rem;">[2025-02-25T10:01:10Z] 🩺 TELEHEALTH_LOBBY: Room apt-1 encrypted session initialized (HIPAA verified)</div>
+</div>

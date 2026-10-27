@@ -1,0 +1,54 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     Master View: index.ejs (App Shell Architecture)
+     [SIH Presentation Highlights]:
+     - Modular EJS Architecture with Component Partials
+     - Real-Time Emergency SOS & ACLS Ambulance Telemetry
+     - Telehealth Encrypted Video Consultations (HIPAA/HL7 Compliant)
+     - Role-Based Access Control (Patient, Doctor, Driver, Admin)
+     ========================================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Global Head Partial: Meta tags, Fonts, Lucide Icons, CSS Styling -->
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <!-- App Shell Container -->
+  <div id="app-container">
+
+    <!-- 1. Emergency System Broadcast Banner -->
+    <%- include('partials/broadcast') %>
+
+    <!-- 2. Main Navigation Bar Container -->
+    <header id="navbar-container">
+      <%- include('partials/navbar') %>
+    </header>
+
+    <!-- 3. Main Split Layout: Sidebar Navigation + Dynamic Main Workspace -->
+    <div class="main-layout">
+      
+      <!-- Sidebar Drawer Navigation -->
+      <aside id="sidebar-container" class="sidebar">
+        <%- include('partials/sidebar') %>
+      </aside>
+
+      <!-- Dynamic Page Content Canvas (Rendered via Router / Controllers) -->
+      <main id="main-content">
+        <!-- Content gets rendered dynamically based on active route and user role -->
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- 4. Global Modals (SOS Dispatch, Telehealth Room, Paramedic Siren, Clinical Notes) -->
+  <%- include('partials/modals') %>
+
+  <!-- 5. Client Scripts & Live State Hydration -->
+  <%- include('partials/scripts') %>
+
+</body>
+</html>

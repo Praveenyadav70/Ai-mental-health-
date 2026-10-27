@@ -1,0 +1,52 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Patient Emergency Profile & ICE Contacts
+     (views/pages/patient/profile.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Patient Emergency Profile
+    </h1>
+    <p class="text-muted text-sm">In Case of Emergency (ICE) contacts, insurance policy & medical metadata</p>
+  </div>
+</div>
+
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+  <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);" alt="Patient Avatar" />
+    <div>
+      <h2 style="font-size: 1.35rem; font-weight: 800;">Alex Johnson</h2>
+      <div class="text-xs text-muted">PID: user-patient-1 • Registered Jan 2025</div>
+      <div class="role-badge patient mt-2">👤 Patient Account</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="form-group">
+      <label class="form-label">Blood Group</label>
+      <input type="text" class="form-control" value="O+ (Positive)" readonly />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Age & Gender</label>
+      <input type="text" class="form-control" value="34 Years • Male" readonly />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Contact Phone</label>
+      <input type="text" class="form-control" value="+91 98765 43210" readonly />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Emergency ICE Contact</label>
+      <input type="text" class="form-control" value="Sarah Johnson (Spouse) - +91 98765 11223" readonly />
+    </div>
+    <div class="form-group" style="grid-column: 1 / -1;">
+      <label class="form-label">Residential GPS Address</label>
+      <input type="text" class="form-control" value="742 Evergreen Terrace, Sector 4, Metro Trauma Zone" readonly />
+    </div>
+    <div class="form-group" style="grid-column: 1 / -1;">
+      <label class="form-label">Insurance Provider & Policy Number</label>
+      <input type="text" class="form-control" value="Ayushman / Apex Health Plan (Policy: AYU-99824-771)" readonly />
+    </div>
+  </div>
+</div>

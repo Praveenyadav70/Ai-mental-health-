@@ -1,0 +1,41 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Error View (views/pages/error.ejs)
+     ========================================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body>
+
+  <div id="app-container">
+    <%- include('../partials/broadcast') %>
+    <%- include('../partials/navbar') %>
+
+    <div class="main-layout" style="justify-content: center; align-items: center; min-height: 70vh;">
+      <div class="card" style="max-width: 500px; text-align: center; margin: 2rem auto; border-color: rgba(255, 59, 48, 0.4); box-shadow: var(--shadow-emergency);">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 59, 48, 0.15); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+          <i data-lucide="alert-triangle" class="text-red" style="width: 32px; height: 32px;"></i>
+        </div>
+        <h1 style="font-size: 3rem; font-weight: 800; color: var(--emergency); margin-bottom: 0.5rem;">
+          <%= typeof statusCode !== 'undefined' ? statusCode : 500 %>
+        </h1>
+        <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">
+          <%= typeof message !== 'undefined' ? message : 'System Exception Encountered' %>
+        </h2>
+        <p class="text-sm text-muted mb-4">
+          <%= typeof details !== 'undefined' && details ? details : 'An unexpected error occurred. Please return to the emergency dashboard or try again.' %>
+        </p>
+        <a href="/" class="btn btn-primary w-full" style="display: inline-flex; justify-content: center;">
+          <i data-lucide="home"></i> Return to Emergency Cloud Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../partials/scripts') %>
+
+</body>
+</html>

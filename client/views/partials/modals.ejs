@@ -1,0 +1,554 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Partial: Global Modals & Real-Time Dialog System
+     [SIH Presentation Highlights]:
+     1. Instant 1-Tap SOS Emergency Dispatch (Hospital + GPS Triage)
+     2. Driver / Paramedic Critical Siren Dispatch Alert (Audio + Visual HUD)
+     3. HIPAA-Compliant Telehealth Video Consultation Room
+     4. Digital Appointment Booking & Consultation Scheduler
+     5. Doctor e-Prescription & Drug Advisory Studio
+     ========================================================================== -->
+
+<!-- ==========================================================================
+     1. 🚨 PARAMEDIC / DRIVER SIREN EMERGENCY DISPATCH MODAL
+     Triggered via WebSocket / Firebase when a new emergency dispatch is broadcast
+     ========================================================================== -->
+<div id="emergency-dispatch-modal" class="modal-backdrop">
+  <div class="modal-dialog siren-modal">
+    <div class="modal-header" style="background: rgba(255, 59, 48, 0.15); border-color: rgba(255, 59, 48, 0.3);">
+      <h3 class="card-title text-red">
+        <i data-lucide="siren" class="text-red"></i>
+        CRITICAL EMERGENCY DISPATCH ALERT
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.emergencyModal ? window.emergencyModal.close() : null" title="Close Alert">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    
+    <!-- Dynamic Emergency Content (Patient, GPS, Trauma Type, ETA) -->
+    <div class="modal-body" id="emergency-modal-content">
+      <!-- Injected dynamically by client state -->
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="window.emergencyModal ? window.emergencyModal.close() : null">
+        Decline / Re-route
+      </button>
+      <button class="btn btn-danger" id="btn-accept-dispatch" onclick="window.emergencyModal ? window.emergencyModal.acceptEmergency() : null">
+        <i data-lucide="check-circle-2"></i> Accept & Navigate GPS
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     2. 🩺 TELEHEALTH ENCRYPTED VIDEO CONSULTATION ROOM MODAL
+     Provides zero-latency peer video consultation between Doctor & Patient
+     ========================================================================== -->
+<div id="video-call-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 850px;">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="video"></i>
+        MEDIRESQ Telehealth Encrypted Room
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.videoModal ? window.videoModal.close() : null" title="Exit Room">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Video Feed & Medical Chat Canvas -->
+    <div class="modal-body" id="video-modal-content">
+      <!-- Injected dynamically by client video controller -->
+    </div>
+
+    <div class="modal-footer flex-between">
+      <span class="text-xs text-muted" style="display: flex; align-items: center; gap: 0.3rem;">
+        <i data-lucide="shield-check" class="text-green" style="width: 14px; height: 14px;"></i>
+        HIPAA & HL7 End-to-End Encrypted Session
+      </span>
+      <button class="btn btn-danger btn-sm" onclick="window.videoModal ? window.videoModal.close() : null">
+        <i data-lucide="phone-off"></i> End Call
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     3. 🚑 INSTANT 1-TAP SOS EMERGENCY DISPATCH MODAL
+     Enables patient or bystander to summon nearest ACLS ambulance in under 3 seconds
+     ========================================================================== -->
+<div id="sos-modal" class="modal-backdrop">
+  <div class="modal-dialog">
+    <div class="modal-header" style="border-color: rgba(255, 59, 48, 0.3);">
+      <h3 class="card-title text-red">
+        <i data-lucide="alert-triangle"></i>
+        Trigger Immediate Ambulance Dispatch
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeSosModal()" title="Cancel SOS">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="sos-form" onsubmit="window.handleSosSubmit(event)">
+        
+        <!-- Patient Information -->
+        <div class="form-group">
+          <label class="form-label">Patient Full Name & Contact Number</label>
+          <div class="grid-2">
+            <input type="text" id="sos-patient-name" class="form-control" placeholder="Full Name" value="Alex Johnson" required />
+            <input type="tel" id="sos-patient-phone" class="form-control" placeholder="+91 98765 43210" value="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <!-- Triage Severity Level -->
+        <div class="form-group">
+          <label class="form-label">Triage Severity Level</label>
+          <select id="sos-severity" class="form-control" required>
+            <option value="Critical (Red)" selected>🚨 Critical (Red) - Cardiac Arrest / Major Trauma / Stroke</option>
+            <option value="High (Orange)">⚠️ High (Orange) - Severe Bleeding / Acute Fracture</option>
+            <option value="Moderate (Yellow)">🟡 Moderate (Yellow) - Respiratory Distress / High Fever</option>
+          </select>
+        </div>
+
+        <!-- GPS Pickup Address -->
+        <div class="form-group">
+          <label class="form-label">Current GPS Pickup Address</label>
+          <input type="text" id="sos-pickup-address" class="form-control" value="742 Evergreen Terrace, Sector 4, Metro Trauma Zone" required />
+        </div>
+
+        <!-- Target Trauma Hospital -->
+        <div class="form-group">
+          <label class="form-label">Target Trauma Center Hospital</label>
+          <select id="sos-hospital-select" class="form-control">
+            <option value="Apex Multi-Speciality Trauma Center">Apex Multi-Speciality Trauma Center (ICU Beds: 8 Available)</option>
+            <option value="Metro Emergency General Hospital">Metro Emergency General Hospital (ICU Beds: 4 Available)</option>
+            <option value="St. Jude Cardiac & Stroke Center">St. Jude Cardiac & Stroke Center (ICU Beds: 12 Available)</option>
+          </select>
+        </div>
+
+        <!-- Symptoms & Medical Notes -->
+        <div class="form-group">
+          <label class="form-label">Emergency Symptoms / Bystander Notes</label>
+          <textarea id="sos-description" class="form-control" rows="2" placeholder="Describe symptoms (e.g., sudden chest pain, shortness of breath, loss of consciousness)..."></textarea>
+        </div>
+
+        <!-- Action Button -->
+        <button type="submit" class="btn btn-danger w-full mt-2" style="padding: 0.85rem; font-size: 1rem; font-weight: 800;">
+          <i data-lucide="flame"></i> CONFIRM & DISPATCH AMBULANCE NOW
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     4. 📅 BOOK DOCTOR CONSULTATION MODAL
+     Patient can schedule an in-person or video consultation with specialists
+     ========================================================================== -->
+<div id="book-appointment-modal" class="modal-backdrop">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="calendar-plus"></i>
+        Book Medical Consultation
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeBookModal ? window.closeBookModal() : document.getElementById('book-appointment-modal').classList.remove('active')">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="book-appointment-form" onsubmit="window.handleBookAppointmentSubmit ? window.handleBookAppointmentSubmit(event) : event.preventDefault()">
+        <div class="form-group">
+          <label class="form-label" for="book-doctor-select">Specialist Doctor</label>
+          <select id="book-doctor-select" class="form-control" required>
+            <option value="" disabled selected>Loading active specialists...</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Consultation Date</label>
+            <input type="date" id="book-date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Time Slot</label>
+            <select id="book-time" class="form-control" required>
+              <option value="10:00 AM">10:00 AM - 10:30 AM</option>
+              <option value="11:30 AM">11:30 AM - 12:00 PM</option>
+              <option value="02:00 PM">02:00 PM - 02:30 PM</option>
+              <option value="04:30 PM">04:30 PM - 05:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Consultation Mode</label>
+          <select id="book-type" class="form-control" required>
+            <option value="Video Telehealth">🩺 Video Telehealth (Encrypted Virtual Consultation)</option>
+            <option value="In-Person Clinic Visit">🏥 In-Person Hospital / Clinic Visit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Symptoms / Reason for Consultation</label>
+          <textarea id="book-symptoms" class="form-control" rows="2" placeholder="Briefly describe what issues you are experiencing..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="check"></i> Confirm & Book Appointment
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     5. 📝 DOCTOR ISSUE e-PRESCRIPTION MODAL
+     Doctor can create signed digital prescriptions with dosage & advice
+     ========================================================================== -->
+<div id="prescription-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 600px;">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="file-text"></i>
+        Generate Digital e-Prescription (Rx)
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="document.getElementById('prescription-modal').classList.remove('active')">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="create-prescription-form" onsubmit="window.handleCreatePrescription ? window.handleCreatePrescription(event) : event.preventDefault()">
+        <div class="form-group">
+          <label class="form-label">Select Patient</label>
+          <select id="rx-patient-select" class="form-control" required>
+            <option value="Alex Johnson">Alex Johnson (PID: PT-8921 | 28Y | O+)</option>
+            <option value="Maria Gonzalez">Maria Gonzalez (PID: PT-4102 | 34Y | A+)</option>
+            <option value="Robert Smith">Robert Smith (PID: PT-7399 | 52Y | B+)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Clinical Diagnosis</label>
+          <input type="text" id="rx-diagnosis" class="form-control" placeholder="e.g. Mild Hypertension / Acute Bronchitis" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Medicines & Dosage Schedule</label>
+          <textarea id="rx-medicines" class="form-control" rows="3" placeholder="1. Amoxicillin 500mg - 1 tablet 3x daily after meals (5 Days)&#10;2. Paracetamol 650mg - SOS when fever exceeds 100°F" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dietary & Clinical Advice</label>
+          <textarea id="rx-advice" class="form-control" rows="2" placeholder="Drink 3 liters of warm water daily. Avoid high sodium foods. Follow up in 7 days."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="check-circle-2"></i> Digitally Sign & Dispatch Rx
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     6. 💓 LOG & UPDATE PATIENT VITALS MODAL
+     Patient can record live BP, SpO2, Heart Rate, Glucose & Temperature
+     ========================================================================== -->
+<div id="log-vitals-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 660px;">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="activity"></i>
+        Log & Update Health Vitals
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeVitalsModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+
+      <!-- 🎯 Telemetry Input Method Selector (Exact 3-tier Architecture) -->
+      <div style="background: #0B1120; border: 1.5px solid rgba(0, 229, 212, 0.25); border-radius: 16px; padding: 1rem; margin-bottom: 1.1rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);">
+        <div style="text-align: center; font-size: 0.72rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.75rem; font-weight: 700;">
+          Select Telemetry Source (तीनों में से कोई भी तरीका चुनें)
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; text-align: center;">
+          
+          <!-- Method 1: Phone (Camera -> BPM) -->
+          <div id="telemetry-tab-phone" onclick="window.selectTelemetrySource('phone')" style="background: rgba(0, 229, 212, 0.12); border: 2px solid #00E5D4; border-radius: 12px; padding: 0.85rem 0.5rem; cursor: pointer; transition: all 0.2s ease;">
+            <div style="display: flex; justify-content: center; margin-bottom: 0.35rem; color: #00E5D4;">
+              <i data-lucide="smartphone" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div style="font-weight: 800; font-size: 0.92rem; color: #F8FAFC;">Phone</div>
+            <div style="font-size: 0.72rem; color: #00E5D4; font-weight: 600; margin-top: 2px;">Camera → BPM</div>
+          </div>
+
+          <!-- Method 2: Smartwatch (Health data) -->
+          <div id="telemetry-tab-watch" onclick="window.selectTelemetrySource('watch')" style="background: rgba(255, 255, 255, 0.03); border: 1.5px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 0.85rem 0.5rem; cursor: pointer; transition: all 0.2s ease;">
+            <div style="display: flex; justify-content: center; margin-bottom: 0.35rem; color: #818CF8;">
+              <i data-lucide="watch" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div style="font-weight: 800; font-size: 0.92rem; color: #F8FAFC;">Smartwatch</div>
+            <div style="font-size: 0.72rem; color: #94A3B8; margin-top: 2px;">Health data</div>
+          </div>
+
+          <!-- Method 3: Bluetooth (BP, SpO2, Sugar) -->
+          <div id="telemetry-tab-ble" onclick="window.selectTelemetrySource('ble')" style="background: rgba(255, 255, 255, 0.03); border: 1.5px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 0.85rem 0.5rem; cursor: pointer; transition: all 0.2s ease;">
+            <div style="display: flex; justify-content: center; margin-bottom: 0.35rem; color: #38BDF8;">
+              <i data-lucide="bluetooth" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div style="font-weight: 800; font-size: 0.92rem; color: #F8FAFC;">Bluetooth</div>
+            <div style="font-size: 0.72rem; color: #94A3B8; margin-top: 2px;">BP, SpO₂, Sugar</div>
+          </div>
+
+        </div>
+
+        <!-- Animated Down Arrow Indicator -->
+        <div style="text-align: center; color: #00E5D4; font-size: 1.1rem; margin-top: 0.6rem; margin-bottom: -0.2rem; animation: pulse-glow 2s infinite;">
+          ↓
+        </div>
+      </div>
+
+      <!-- PANEL 1: 📱 Phone Camera PPG Scanner -->
+      <div id="panel-telemetry-phone" style="background: rgba(0, 229, 212, 0.05); border: 1px dashed rgba(0, 229, 212, 0.4); border-radius: 14px; padding: 1rem; margin-bottom: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+          <div style="font-weight: 800; font-size: 0.9rem; color: #00E5D4; display: flex; align-items: center; gap: 0.4rem;">
+            <i data-lucide="camera" style="width: 18px; height: 18px;"></i>
+            <span>Optical PPG Finger Pulse Scanner (Camera → BPM)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.35rem;">
+            <span style="font-size: 0.72rem; color: #94A3B8;">Live Pulse:</span>
+            <span id="ppg-live-bpm" style="font-size: 1.25rem; font-weight: 800; color: #00E5D4; font-family: monospace;">--</span>
+            <span style="font-size: 0.7rem; color: #94A3B8;">BPM</span>
+          </div>
+        </div>
+
+        <!-- Live Wave Canvas & Hidden Sampling Elements -->
+        <video id="ppg-video" playsinline muted autoplay style="display:none;"></video>
+        <canvas id="ppg-sample-canvas" width="60" height="60" style="display:none;"></canvas>
+        <canvas id="ppg-wave-canvas" width="600" height="80" style="width:100%; height:80px; border-radius: 8px; background: #070D18; border: 1px solid rgba(0, 229, 212, 0.2); display: block; margin-bottom: 0.6rem;"></canvas>
+
+        <div style="margin-bottom: 0.6rem;">
+          <div style="width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; overflow: hidden;">
+            <div id="ppg-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00E5D4, #10B981); transition: width 0.3s ease;"></div>
+          </div>
+        </div>
+
+        <div id="ppg-status-text" style="font-size: 0.78rem; color: #94A3B8; margin-bottom: 0.75rem; text-align: center;">
+          👆 <strong>"Start Camera Scan"</strong> पर क्लिक करें और अपनी उंगली कैमरा लेंस पर रखें (10s स्कैन)।
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+          <button type="button" id="btn-start-ppg" class="btn btn-primary btn-sm" onclick="window.startCameraHeartRateScan()" style="font-weight: 700; border-radius: 8px;">
+            <i data-lucide="play"></i> Start Camera Pulse Scan
+          </button>
+          <button type="button" id="btn-stop-ppg" class="btn btn-secondary btn-sm" onclick="window.stopCameraHeartRateScan()" style="display: none; border-radius: 8px;">
+            <i data-lucide="square"></i> Stop Scan
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.simulateCameraBpm(74)" style="font-size: 0.75rem; border-color: rgba(0, 229, 212, 0.3); color: #00E5D4; border-radius: 8px;" title="Test Camera Flow instantly without waiting for hardware">
+            ⚡ Quick Test (74 BPM)
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 2: ⌚ Smartwatch BLE Telemetry -->
+      <div id="panel-telemetry-watch" style="display: none; background: rgba(129, 140, 248, 0.06); border: 1px dashed rgba(129, 140, 248, 0.45); border-radius: 14px; padding: 1rem; margin-bottom: 1.25rem; text-align: center;">
+        <div style="font-weight: 800; font-size: 0.9rem; color: #818CF8; margin-bottom: 0.35rem; display: flex; align-items: center; justify-content: center; gap: 0.45rem;">
+          <i data-lucide="watch" style="width: 18px; height: 18px;"></i>
+          <span>Live Smartwatch Health Data Sync (Apple Watch, Wear OS, Mi Band)</span>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.8rem; line-height: 1.4;">
+          स्मार्टवॉच के इनबिल्ट PPG सेंसर से सीधे Web Bluetooth के ज़रिए लाइव हार्ट रेट स्ट्रीम करें।
+        </p>
+        <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.connectBluetoothHeartRate()" style="font-weight: 800; border-color: #818CF8; color: #818CF8; border-radius: 8px;">
+            <i data-lucide="bluetooth"></i> Scan & Connect Smartwatch (BLE)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.simulateSmartwatchSync(72)" style="font-size: 0.75rem; border-color: rgba(129, 140, 248, 0.35); color: #818CF8; border-radius: 8px;">
+            ⚡ Quick Test (72 BPM)
+          </button>
+        </div>
+        <div id="ble-hr-status" style="margin-top: 0.6rem; font-size: 0.78rem; display: none;"></div>
+      </div>
+
+      <!-- PANEL 3: ᛒ Bluetooth Medical Hardware (BP, SpO2, Sugar) -->
+      <div id="panel-telemetry-ble" style="display: none; background: rgba(56, 189, 248, 0.06); border: 1px dashed rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 1rem; margin-bottom: 1.25rem;">
+        <div style="font-weight: 800; font-size: 0.9rem; color: #38BDF8; margin-bottom: 0.35rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.45rem;">
+          <i data-lucide="bluetooth" style="width: 18px; height: 18px;"></i>
+          <span>Bluetooth Medical Equipment Sync (BP, SpO₂, Blood Sugar)</span>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.85rem; text-align: center; line-height: 1.4;">
+          Omron, Accu-Chek, Beurer या किसी भी BLE मेडिकल डिवाइस से एक क्लिक में सही डेटा ऑटो-फिल करें।
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.connectBluetoothMedicalDevice('bp')" style="font-size: 0.75rem; font-weight: 700; border-radius: 8px; justify-content: center;">
+            🩸 Connect BP Monitor
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.connectBluetoothMedicalDevice('spo2')" style="font-size: 0.75rem; font-weight: 700; border-radius: 8px; justify-content: center;">
+            🫁 Connect Pulse Oximeter
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.connectBluetoothMedicalDevice('glucose')" style="font-size: 0.75rem; font-weight: 700; border-radius: 8px; justify-content: center;">
+            🍬 Connect Glucometer
+          </button>
+        </div>
+
+        <div style="text-align: center;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.simulateBleMedicalSync('all')" style="font-size: 0.75rem; border-color: rgba(56, 189, 248, 0.4); color: #38BDF8; border-radius: 8px;">
+            ⚡ Auto-Populate All 3 Medical Devices (Instant Demo)
+          </button>
+        </div>
+
+        <div id="ble-medical-status" style="margin-top: 0.6rem; font-size: 0.78rem; display: none; text-align: center;"></div>
+      </div>
+
+      <form id="log-vitals-form" onsubmit="window.handleLogVitalsSubmit(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Heart Rate (BPM)</label>
+            <input type="number" id="vital-heart-rate" class="form-control" placeholder="e.g. 72" min="30" max="220" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Pressure (mmHg)</label>
+            <input type="text" id="vital-blood-pressure" class="form-control" placeholder="e.g. 120/80" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Oxygen SpO2 (%)</label>
+            <input type="number" id="vital-spo2" class="form-control" placeholder="e.g. 99" min="50" max="100" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Glucose (mg/dL)</label>
+            <input type="number" id="vital-glucose" class="form-control" placeholder="e.g. 95" min="20" max="600" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Body Temperature</label>
+          <input type="text" id="vital-temperature" class="form-control" placeholder="e.g. 98.6°F" value="98.6°F" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="cloud-upload"></i> Sync Vitals to Cloud EHR
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     7. 👤 EDIT PROFILE & MEDICAL ID MODAL
+     ========================================================================== -->
+<div id="edit-profile-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 650px;">
+    <div class="modal-header">
+      <h3 class="card-title text-cyan">
+        <i data-lucide="user-check"></i>
+        Edit Medical Profile & Contacts
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closeEditProfileModal()" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="edit-profile-form" onsubmit="window.handleEditProfileSubmit(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="profile-name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="profile-phone" class="form-control" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select id="profile-blood-group" class="form-control" required>
+              <option value="O+">O Positive (O+)</option>
+              <option value="O-">O Negative (O-)</option>
+              <option value="A+">A Positive (A+)</option>
+              <option value="A-">A Negative (A-)</option>
+              <option value="B+">B Positive (B+)</option>
+              <option value="B-">B Negative (B-)</option>
+              <option value="AB+">AB Positive (AB+)</option>
+              <option value="AB-">AB Negative (AB-)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age & Gender</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="number" id="profile-age" class="form-control" placeholder="Age" style="width: 40%;" />
+              <select id="profile-gender" class="form-control" style="width: 60%;">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Person</label>
+            <input type="text" id="profile-emergency-name" class="form-control" placeholder="e.g. Sarah Johnson (Spouse)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emergency Contact Phone</label>
+            <input type="tel" id="profile-emergency-phone" class="form-control" placeholder="+91 98765 11223" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Residential / GPS Address</label>
+          <input type="text" id="profile-address" class="form-control" placeholder="Address" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Known Allergies (Comma-separated)</label>
+          <input type="text" id="profile-allergies" class="form-control" placeholder="e.g. Penicillin, Peanuts, Sulfa Drugs" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chronic Conditions (Comma-separated)</label>
+          <input type="text" id="profile-conditions" class="form-control" placeholder="e.g. Hypertension, Mild Asthma" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700;">
+          <i data-lucide="save"></i> Save Profile Updates
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     8. 📄 VIEW / PRINT OFFICIAL DIGITAL PRESCRIPTION MODAL
+     ========================================================================== -->
+<div id="view-prescription-modal" class="modal-backdrop">
+  <div class="modal-dialog" style="max-width: 700px;">
+    <div class="modal-header">
+      <h3 class="card-title text-green">
+        <i data-lucide="file-check"></i>
+        Official Digital e-Prescription (Rx)
+      </h3>
+      <button class="btn btn-icon btn-sm" onclick="window.closePrescriptionViewModal ? window.closePrescriptionViewModal() : document.getElementById('view-prescription-modal').classList.remove('active')" title="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="view-prescription-content">
+      <!-- Injected dynamically -->
+    </div>
+    <div class="modal-footer flex-between">
+      <span class="text-xs text-muted" style="display: flex; align-items: center; gap: 0.3rem;">
+        <i data-lucide="shield-check" class="text-green" style="width: 14px; height: 14px;"></i>
+        HL7 / FHIR Digitally Encrypted Clinical Document
+      </span>
+      <button class="btn btn-primary btn-sm" onclick="window.print()">
+        <i data-lucide="printer"></i> Print / Save PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     9. 🔊 EMERGENCY DISPATCH SIREN AUDIO ELEMENT
+     Plays authentic emergency sirens on incoming dispatch alert
+     ========================================================================== -->
+<audio id="siren-audio" preload="none"></audio>
+

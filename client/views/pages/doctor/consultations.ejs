@@ -1,0 +1,31 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Doctor Telehealth Video Lobby
+     (views/pages/doctor/consultations.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Telehealth Virtual Consultation Rooms
+    </h1>
+    <p class="text-muted text-sm">HIPAA & HL7 End-to-End Encrypted HD Video Consultation Lobby</p>
+  </div>
+</div>
+
+<div class="card mb-4" style="background: rgba(10,31,37,0.7); border-color: rgba(0, 212, 199, 0.3);">
+  <div class="flex-between">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(0, 212, 199, 0.15); display: flex; align-items: center; justify-content: center;">
+        <i data-lucide="video" class="text-cyan"></i>
+      </div>
+      <div>
+        <div style="font-weight: 800; font-size: 1.1rem;">Next Telehealth Room: Alex Johnson</div>
+        <div class="text-xs text-muted">Session ID: tele-sess-8891 • Scheduled Time: 04:30 PM (Today)</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="window.videoModal.open('apt-1')">
+      <i data-lucide="video"></i> Launch Encrypted Room
+    </button>
+  </div>
+</div>

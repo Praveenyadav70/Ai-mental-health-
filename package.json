@@ -1,0 +1,27 @@
+{
+  "name": "medireq-root",
+  "version": "1.0.0",
+  "description": "MEDIRESQ - 3 Isolated Portals: Backend (5000), Client (3000), Admin (4000)",
+  "scripts": {
+    "dev": "concurrently -n \"BACKEND,CLIENT,ADMIN\" -c \"blue,green,magenta\" \"nodemon backend/server.js\" \"nodemon client/server.js\" \"nodemon admin/server.js\"",
+    "start": "concurrently -n \"BACKEND,CLIENT,ADMIN\" -c \"blue,green,magenta\" \"node backend/server.js\" \"node client/server.js\" \"node admin/server.js\"",
+    "start:backend": "node backend/server.js",
+    "start:client": "node client/server.js",
+    "start:admin": "node admin/server.js",
+    "dev:backend": "nodemon backend/server.js",
+    "dev:client": "nodemon client/server.js",
+    "dev:admin": "nodemon admin/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "ejs": "^6.0.1",
+    "express": "^4.22.2",
+    "firebase": "^11.10.0",
+    "openai": "^7.43.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "nodemon": "^3.1.9"
+  }
+}

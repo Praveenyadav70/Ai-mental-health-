@@ -1,0 +1,62 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Master User & Role Administration Directory
+     (views/pages/admin/users.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      User Directory & Role Permissions
+    </h1>
+    <p class="text-muted text-sm">Manage doctors, paramedics, patients, and administrator security clearances</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>User Name & ID</th>
+          <th>Role</th>
+          <th>Contact & Email</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Alex Johnson</div>
+            <div class="text-xs text-muted">user-patient-1</div>
+          </td>
+          <td><span class="role-badge patient">👤 Patient</span></td>
+          <td>patient@mediresq.com • +91 98765 43210</td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td><button class="btn btn-secondary btn-sm"><i data-lucide="edit-2"></i> Edit</button></td>
+        </tr>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Dr. Evelyn Vance, MD</div>
+            <div class="text-xs text-muted">user-doctor-1</div>
+          </td>
+          <td><span class="role-badge doctor">👨‍⚕️ Cardiologist</span></td>
+          <td>doctor@mediresq.com • +91 98765 22334</td>
+          <td><span class="badge badge-success">Verified MD</span></td>
+          <td><button class="btn btn-secondary btn-sm"><i data-lucide="edit-2"></i> Edit</button></td>
+        </tr>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Capt. David Miller</div>
+            <div class="text-xs text-muted">user-driver-1</div>
+          </td>
+          <td><span class="role-badge driver">🚑 Paramedic</span></td>
+          <td>driver@mediresq.com • +91 98765 44556</td>
+          <td><span class="badge badge-success">On Duty</span></td>
+          <td><button class="btn btn-secondary btn-sm"><i data-lucide="edit-2"></i> Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

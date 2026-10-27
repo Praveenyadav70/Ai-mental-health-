@@ -1,0 +1,37 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     View: dashboard.ejs (Master Multi-Role Dashboard Shell)
+     [SIH Presentation]: Real-time multi-role dispatcher view
+     ========================================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <div id="app-container">
+    <%- include('partials/broadcast') %>
+    
+    <header id="navbar-container">
+      <%- include('partials/navbar') %>
+    </header>
+
+    <div class="main-layout">
+      <aside id="sidebar-container" class="sidebar">
+        <%- include('partials/sidebar') %>
+      </aside>
+
+      <!-- Dynamic Page Content -->
+      <main id="main-content">
+        <!-- Rendered dynamically by Client State / EJS View Dispatcher -->
+      </main>
+    </div>
+  </div>
+
+  <%- include('partials/modals') %>
+  <%- include('partials/scripts') %>
+
+</body>
+</html>

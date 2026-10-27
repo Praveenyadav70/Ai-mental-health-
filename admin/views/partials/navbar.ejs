@@ -1,0 +1,54 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Partial: Top Navigation Bar (Navbar)
+     [SIH Presentation]: Explain real-time emergency trigger & multi-role switching
+     ========================================================================== -->
+
+<nav class="navbar" id="main-navbar">
+  
+  <!-- Left: Brand Logo & System Status Indicator -->
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    
+    <!-- Mobile Sidebar Toggle Hamburger Button -->
+    <button class="btn btn-icon btn-sm" id="sidebar-toggle-btn" onclick="window.toggleSidebar()" title="Toggle Navigation Menu">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <!-- Brand Logo -->
+    <div class="brand" onclick="window.appState ? window.appState.setActiveView('dashboard') : null" style="cursor: pointer;" title="Go to Dashboard">
+      <div class="brand-icon">
+        <i data-lucide="cross"></i>
+      </div>
+      <div>
+        <div class="brand-text">
+          MEDI<span>RESQ</span>
+        </div>
+        <div class="brand-sub">Emergency Health Cloud</div>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Status Pill -->
+    <div class="badge badge-success" style="display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem;">
+      <span class="pulse-dot"></span>
+      <span style="font-size: 0.75rem; font-weight: 700;">CLOUD TELEMETRY LIVE</span>
+    </div>
+
+  </div>
+
+  <!-- Right: 1-Tap SOS Button, Quick Switcher, User Profile & Actions -->
+  <div style="display: flex; align-items: center; gap: 0.85rem;" id="navbar-user-actions">
+    
+    <!-- 🚨 1-Tap Instant SOS Emergency Dispatch Button -->
+    <button class="btn-sos btn-sm" onclick="window.openSosModal()" title="Instant Emergency Ambulance Dispatch">
+      <i data-lucide="siren"></i>
+      <span>EMERGENCY SOS</span>
+    </button>
+
+    <!-- Role-aware User Profile Container (Rendered dynamically based on current user) -->
+    <div id="navbar-user-profile" style="display: flex; align-items: center; gap: 0.75rem;">
+      <!-- Populated via State / Server -->
+    </div>
+
+  </div>
+
+</nav>

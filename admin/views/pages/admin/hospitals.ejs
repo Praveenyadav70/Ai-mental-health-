@@ -1,0 +1,66 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Trauma Center Hospital Bed Management
+     (views/pages/admin/hospitals.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Hospital Network & Trauma Center Management
+    </h1>
+    <p class="text-muted text-sm">Real-time ICU bed reservations, ventilators, and blood bank units</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Hospital Name</th>
+          <th>Trauma Level</th>
+          <th>Available / Total Beds</th>
+          <th>ICU Beds</th>
+          <th>Ventilators</th>
+          <th>Blood Bank</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Apex Multi-Speciality Trauma Center</div>
+            <div class="text-xs text-muted">Sector 5, Health City</div>
+          </td>
+          <td><span class="badge badge-danger">Level 1 Trauma</span></td>
+          <td>34 / 250</td>
+          <td><strong class="text-green">8 Available</strong></td>
+          <td>6 Ready</td>
+          <td>142 Units</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="alert('Editing Hospital Bed Allocation')">
+              <i data-lucide="edit-3"></i> Edit Capacity
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">St. Jude Cardiac & Stroke Institute</div>
+            <div class="text-xs text-muted">South Extension</div>
+          </td>
+          <td><span class="badge badge-info">Level 1 Cardiac</span></td>
+          <td>28 / 120</td>
+          <td><strong class="text-green">12 Available</strong></td>
+          <td>9 Ready</td>
+          <td>210 Units</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="alert('Editing Hospital Bed Allocation')">
+              <i data-lucide="edit-3"></i> Edit Capacity
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

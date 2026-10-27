@@ -1,0 +1,51 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Patient Digital Prescriptions & Pharmacy Orders
+     (views/pages/patient/prescriptions.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Digital e-Prescriptions (Rx)
+    </h1>
+    <p class="text-muted text-sm">Digitally signed clinical prescriptions, dosages, and pharmacy dispatch</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  
+  <!-- Active Prescription 1 -->
+  <div class="card" style="border-left: 4px solid var(--primary);">
+    <div class="flex-between mb-3">
+      <div>
+        <span class="badge badge-info mb-1">Rx-101 • Verified Signature</span>
+        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary);">
+          Essential Hypertension & Bronchospasm
+        </h3>
+        <div class="text-xs text-muted">Prescribed by Dr. Evelyn Vance, MD • Apex Multi-Speciality Hospital</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="alert('Downloading signed prescription PDF...')">
+        <i data-lucide="download"></i> Download PDF
+      </button>
+    </div>
+
+    <!-- Medicines Schedule -->
+    <div style="background: rgba(10,31,37,0.6); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+      <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-main);">
+        Prescribed Medicines & Dosage:
+      </div>
+      <div class="text-sm" style="line-height: 1.8;">
+        1. <strong>Telmisartan 40mg</strong> — 1 Tab Daily in Morning after meals (30 Days)<br/>
+        2. <strong>Montelukast + Levocetirizine (10/5mg)</strong> — 1 Tab at Bedtime (14 Days)<br/>
+        3. <strong>Rosuvastatin 10mg</strong> — 1 Tab at Night before sleep (30 Days)
+      </div>
+    </div>
+
+    <!-- Doctor Advice & Follow-up -->
+    <div class="text-xs text-muted">
+      <strong>Doctor's Advice:</strong> Maintain low sodium diet (&lt; 2g/day). 30 mins brisk walking. Monitor blood pressure weekly and log in MEDIRESQ portal.
+    </div>
+  </div>
+
+</div>

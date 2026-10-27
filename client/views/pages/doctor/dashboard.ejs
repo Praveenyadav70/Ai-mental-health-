@@ -1,0 +1,101 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Doctor Clinical Command Center
+     (views/pages/doctor/dashboard.ejs)
+     [SIH Presentation Highlights]:
+     - Doctor Patient Queue & Today's Schedule
+     - Immediate Video Telehealth Launcher
+     - 1-Click Digital Prescription Generation
+     ========================================================================== -->
+
+<div class="flex-between mb-4" style="flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Doctor Clinical Command Center
+    </h1>
+    <p class="text-muted text-sm">Welcome, <strong class="text-cyan">Dr. Evelyn Vance, MD</strong> • Senior Cardiologist</p>
+  </div>
+  <div style="display: flex; gap: 0.75rem;">
+    <button class="btn btn-primary btn-sm" onclick="document.getElementById('prescription-modal').classList.add('active')">
+      <i data-lucide="file-plus"></i> Issue e-Prescription
+    </button>
+  </div>
+</div>
+
+<!-- Doctor Metrics Grid -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-icon cyan"><i data-lucide="users"></i></div>
+    <div>
+      <div class="stat-val">18</div>
+      <div class="stat-label">Today's Patients</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green"><i data-lucide="video"></i></div>
+    <div>
+      <div class="stat-val">6</div>
+      <div class="stat-label">Telehealth Sessions</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon red"><i data-lucide="siren"></i></div>
+    <div>
+      <div class="stat-val">1</div>
+      <div class="stat-label">Emergency Triage Alerts</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon yellow"><i data-lucide="star"></i></div>
+    <div>
+      <div class="stat-val">4.9 ★</div>
+      <div class="stat-label">Clinical Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- Active Telehealth Queue Card -->
+<div class="card mt-4">
+  <div class="card-header">
+    <div class="card-title text-cyan">
+      <i data-lucide="clock"></i> Today's Patient Consultation Queue
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Patient Details</th>
+          <th>Time Slot</th>
+          <th>Consultation Type</th>
+          <th>Chief Complaint</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div style="font-weight: 700;">Alex Johnson</div>
+            <div class="text-xs text-muted">PID: PT-8921 • 34Y / Male • Blood: O+</div>
+          </td>
+          <td>
+            <div style="font-weight: 600;">04:30 PM</div>
+            <div class="text-xs text-green">Ready in Waiting Room</div>
+          </td>
+          <td>
+            <span class="badge badge-info"><i data-lucide="video" style="width: 12px; height: 12px; display: inline-block;"></i> Video Telehealth</span>
+          </td>
+          <td>
+            <span class="text-sm">Routine 3-month hypertensive review & lipid panel discussion</span>
+          </td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="window.videoModal.open('apt-1')">
+              <i data-lucide="video"></i> Start Call
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Partial: Emergency Broadcast Banner
+     [SIH Presentation]: Real-time system-wide critical notices & dispatch alerts
+     ========================================================================== -->
+
+<div id="broadcast-banner" class="broadcast-banner" style="<%= (typeof broadcastMessage !== 'undefined' && broadcastMessage) ? 'display: flex;' : 'display: none;' %>">
+  <span class="pulse-dot"></span>
+  <span id="broadcast-text"><%= typeof broadcastMessage !== 'undefined' ? broadcastMessage : 'All trauma center emergency lines and ACLS fleet GPS beacons are operational.' %></span>
+</div>

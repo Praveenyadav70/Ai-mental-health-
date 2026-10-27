@@ -1,0 +1,42 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Doctor e-Prescription Generation Studio
+     (views/pages/doctor/prescriptions.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Issue Digital e-Prescriptions
+    </h1>
+    <p class="text-muted text-sm">Create, digitally sign, and dispatch e-Prescriptions directly to patient portals</p>
+  </div>
+  <button class="btn btn-primary btn-sm" onclick="document.getElementById('prescription-modal').classList.add('active')">
+    <i data-lucide="file-plus"></i> New Prescription
+  </button>
+</div>
+
+<div class="card">
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Rx ID</th>
+          <th>Patient Name</th>
+          <th>Clinical Diagnosis</th>
+          <th>Medicines Prescribed</th>
+          <th>Issued Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="font-family: monospace; color: var(--primary);">Rx-101</span></td>
+          <td><strong>Alex Johnson</strong></td>
+          <td>Essential Hypertension & Bronchospasm</td>
+          <td>Telmisartan 40mg, Rosuvastatin 10mg, Montelukast</td>
+          <td>Feb 15, 2025</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

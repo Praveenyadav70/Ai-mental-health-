@@ -1,0 +1,63 @@
+<!-- ==========================================================================
+     MEDIRESQ - Health & Emergency Cloud Platform
+     EJS Page: Electronic Health Records (EHR) & Medical History
+     (views/pages/patient/health_records.ejs)
+     ========================================================================== -->
+
+<div class="flex-between mb-4">
+  <div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">
+      Electronic Health Records (EHR)
+    </h1>
+    <p class="text-muted text-sm">Lifelong digitized medical records, allergies, chronic conditions & immunizations</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  
+  <!-- Chronic Conditions & Allergies Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title text-red">
+        <i data-lucide="alert-circle"></i> Critical Medical Alerts & Allergies
+      </div>
+    </div>
+    <div class="mb-3">
+      <div class="text-xs text-muted mb-1">KNOWN DRUG & FOOD ALLERGIES:</div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="badge badge-danger">Penicillin</span>
+        <span class="badge badge-danger">Peanuts</span>
+        <span class="badge badge-danger">Sulfa Drugs</span>
+      </div>
+    </div>
+    <div>
+      <div class="text-xs text-muted mb-1">CHRONIC HEALTH CONDITIONS:</div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="badge badge-warning">Hypertension (Stage 1)</span>
+        <span class="badge badge-info">Mild Bronchial Asthma</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical History Timeline Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title text-cyan">
+        <i data-lucide="activity"></i> Clinical Care Timeline
+      </div>
+    </div>
+    <div style="border-left: 2px solid var(--primary); padding-left: 1rem; margin-left: 0.5rem;">
+      <div class="mb-3">
+        <div class="text-xs text-primary" style="font-weight: 700;">FEB 2025 • TELEHEALTH</div>
+        <div style="font-weight: 700; font-size: 0.95rem;">Cardiology Consultation</div>
+        <div class="text-xs text-muted">Dr. Evelyn Vance adjusted antihypertensive dosage.</div>
+      </div>
+      <div>
+        <div class="text-xs text-primary" style="font-weight: 700;">NOV 2024 • DIAGNOSTICS</div>
+        <div style="font-weight: 700; font-size: 0.95rem;">Annual Health & Lipid Checkup</div>
+        <div class="text-xs text-muted">Total cholesterol optimized. Glucose levels stable.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
