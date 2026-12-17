@@ -77,67 +77,111 @@
 
 
 <!-- ==========================================================================
-     3. 🚑 INSTANT 1-TAP SOS EMERGENCY DISPATCH MODAL
-     Enables patient or bystander to summon nearest ACLS ambulance in under 3 seconds
+     3. 🛡️ 24/7 MENTAL HEALTH CRISIS & DISTRESS SHIELD MODAL
+     Instant Suicide Prevention Helplines (Tele-MANAS 14416, KIRAN),
+     Guardian SOS Beacon, and Immediate 4-7-8 Grounding
      ========================================================================== -->
 <div id="sos-modal" class="modal-backdrop">
-  <div class="modal-dialog">
-    <div class="modal-header" style="border-color: rgba(255, 59, 48, 0.3);">
-      <h3 class="card-title text-red">
-        <i data-lucide="alert-triangle"></i>
-        Trigger Immediate Ambulance Dispatch
-      </h3>
-      <button class="btn btn-icon btn-sm" onclick="window.closeSosModal()" title="Cancel SOS">
+  <div class="modal-dialog" style="max-width: 580px;">
+    <div class="modal-header" style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%); border-color: rgba(220, 38, 38, 0.4);">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; background: #DC2626; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);">
+          <i data-lucide="shield-alert" style="color: #fff; width: 20px; height: 20px;"></i>
+        </div>
+        <div>
+          <h3 class="card-title text-red" style="margin: 0; font-size: 1.15rem;">24/7 Mental Health Crisis Shield</h3>
+          <p class="text-xs text-muted" style="margin: 0;">You are not alone. Safe, confidential, compassionate help is here.</p>
+        </div>
+      </div>
+      <button class="btn btn-icon btn-sm" onclick="window.closeSosModal()" title="Close Dialog">
         <i data-lucide="x"></i>
       </button>
     </div>
-    <div class="modal-body">
-      <form id="sos-form" onsubmit="window.handleSosSubmit(event)">
+    
+    <div class="modal-body" style="padding: 1.25rem;">
+      <!-- Immediate Helplines Row (1-Tap Call) -->
+      <div style="margin-bottom: 1.25rem;">
+        <div style="font-size: 0.78rem; font-weight: 800; color: #DC2626; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem;">
+          <i data-lucide="phone-call" style="width: 14px; height: 14px;"></i> Toll-Free Immediate Helplines (India 24x7)
+        </div>
         
-        <!-- Patient Information -->
-        <div class="form-group">
-          <label class="form-label">Patient Full Name & Contact Number</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <!-- Tele-MANAS -->
+          <a href="tel:14416" style="text-decoration: none; background: rgba(220, 38, 38, 0.12); border: 1.5px solid rgba(220, 38, 38, 0.45); border-radius: 12px; padding: 0.85rem; text-align: center; display: block; transition: all 0.2s ease;">
+            <div style="font-size: 0.75rem; color: #FFA19B; font-weight: 700;">Govt of India Tele-MANAS</div>
+            <div style="font-size: 1.35rem; font-weight: 900; color: #EF4444; letter-spacing: 0.5px; margin: 0.2rem 0;">14416</div>
+            <div style="font-size: 0.72rem; color: #CBD5E1;">24/7 Mental Health Toll-Free</div>
+          </a>
+
+          <!-- KIRAN Helpline -->
+          <a href="tel:18005990019" style="text-decoration: none; background: rgba(124, 58, 237, 0.12); border: 1.5px solid rgba(124, 58, 237, 0.45); border-radius: 12px; padding: 0.85rem; text-align: center; display: block; transition: all 0.2s ease;">
+            <div style="font-size: 0.75rem; color: #D8B4FE; font-weight: 700;">KIRAN Helpline (MoSJE)</div>
+            <div style="font-size: 1.05rem; font-weight: 900; color: #A855F7; margin: 0.35rem 0;">1800-599-0019</div>
+            <div style="font-size: 0.72rem; color: #CBD5E1;">Multi-lingual Support</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Panic Attack Grounding Tool -->
+      <div style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.25); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(14, 165, 233, 0.2); display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="wind" class="text-cyan"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 800; color: var(--text-main);">Having a Panic Attack or Severe Fear?</div>
+            <div class="text-xs text-muted">Use 4-7-8 Breathing Grounding to slow your heart rate</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-xs" onclick="window.closeSosModal(); window.appState.setActiveView('grounding-toolkit');" style="white-space: nowrap; font-weight: 700; color: #0EA5E9; border-color: rgba(14,165,233,0.4);">
+          Start Calmer
+        </button>
+      </div>
+
+      <!-- Emergency Guardian Beacon Form -->
+      <form id="sos-form" onsubmit="window.handleSosSubmit(event)">
+        <div style="font-size: 0.78rem; font-weight: 800; color: #CBD5E1; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.35rem;">
+          <i data-lucide="bell-ring" style="width: 14px; height: 14px; color: #F59E0B;"></i> Dispatch Confidential SOS Care Beacon
+        </div>
+
+        <div class="form-group mb-2">
+          <label class="form-label text-xs">My Name & Trusted Guardian Contact</label>
           <div class="grid-2">
             <input type="text" id="sos-patient-name" class="form-control" placeholder="Full Name" value="Alex Johnson" required />
-            <input type="tel" id="sos-patient-phone" class="form-control" placeholder="+91 98765 43210" value="+91 98765 43210" required />
+            <input type="tel" id="sos-patient-phone" class="form-control" placeholder="Guardian Phone (+91 98765 11223)" value="+91 98765 11223" required />
           </div>
         </div>
 
-        <!-- Triage Severity Level -->
-        <div class="form-group">
-          <label class="form-label">Triage Severity Level</label>
+        <div class="form-group mb-2">
+          <label class="form-label text-xs">Distress Severity Tier</label>
           <select id="sos-severity" class="form-control" required>
-            <option value="Critical (Red)" selected>🚨 Critical (Red) - Cardiac Arrest / Major Trauma / Stroke</option>
-            <option value="High (Orange)">⚠️ High (Orange) - Severe Bleeding / Acute Fracture</option>
-            <option value="Moderate (Yellow)">🟡 Moderate (Yellow) - Respiratory Distress / High Fever</option>
+            <option value="Critical (Self-Harm / Crisis Risk)" selected>🔴 Critical - Severe Panic / Extreme Crisis / Suicidal Risk</option>
+            <option value="High (Severe Trauma / Threat)">🟠 High - Acute Trauma Flashback / Severe Fear</option>
+            <option value="Moderate (High Anxiety / Breakdown)">🟡 Moderate - Emotional Breakdown / Breathlessness</option>
           </select>
         </div>
 
-        <!-- GPS Pickup Address -->
-        <div class="form-group">
-          <label class="form-label">Current GPS Pickup Address</label>
-          <input type="text" id="sos-pickup-address" class="form-control" value="742 Evergreen Terrace, Sector 4, Metro Trauma Zone" required />
+        <div class="form-group mb-2">
+          <label class="form-label text-xs">Safe GPS / Pickup Location</label>
+          <input type="text" id="sos-pickup-address" class="form-control" value="742 Evergreen Terrace, Sector 4, Metro" required />
         </div>
 
-        <!-- Target Trauma Hospital -->
-        <div class="form-group">
-          <label class="form-label">Target Trauma Center Hospital</label>
+        <div class="form-group mb-2">
+          <label class="form-label text-xs">Nearest Psychiatric Support Center / Safe Haven</label>
           <select id="sos-hospital-select" class="form-control">
-            <option value="Apex Multi-Speciality Trauma Center">Apex Multi-Speciality Trauma Center (ICU Beds: 8 Available)</option>
-            <option value="Metro Emergency General Hospital">Metro Emergency General Hospital (ICU Beds: 4 Available)</option>
-            <option value="St. Jude Cardiac & Stroke Center">St. Jude Cardiac & Stroke Center (ICU Beds: 12 Available)</option>
+            <option value="Apex Multi-Speciality Trauma Center">Medi Nova Psychiatric Care Unit (Crisis Beds Available)</option>
+            <option value="Metro Emergency General Hospital">District Mental Health Program (DMHP) Safe Center</option>
+            <option value="St. Jude Cardiac & Stroke Center">NIMHANS Allied Crisis Support Center</option>
           </select>
         </div>
 
-        <!-- Symptoms & Medical Notes -->
-        <div class="form-group">
-          <label class="form-label">Emergency Symptoms / Bystander Notes</label>
-          <textarea id="sos-description" class="form-control" rows="2" placeholder="Describe symptoms (e.g., sudden chest pain, shortness of breath, loss of consciousness)..."></textarea>
+        <div class="form-group mb-3">
+          <label class="form-label text-xs">What you are feeling right now (Confidential)</label>
+          <textarea id="sos-description" class="form-control" rows="2" placeholder="Tell us what you are experiencing (e.g. Can't stop crying, shaking, severe terror, intrusive thoughts)..."></textarea>
         </div>
 
-        <!-- Action Button -->
-        <button type="submit" class="btn btn-danger w-full mt-2" style="padding: 0.85rem; font-size: 1rem; font-weight: 800;">
-          <i data-lucide="flame"></i> CONFIRM & DISPATCH AMBULANCE NOW
+        <button type="submit" class="btn btn-danger w-full" style="padding: 0.85rem; font-size: 0.95rem; font-weight: 800; background: linear-gradient(135deg, #DC2626 0%, #7C3AED 100%); border: none; box-shadow: 0 4px 20px rgba(220, 38, 38, 0.45);">
+          <i data-lucide="shield-alert"></i> PING EMERGENCY GUARDIAN & CRISIS NETWORK
         </button>
       </form>
     </div>

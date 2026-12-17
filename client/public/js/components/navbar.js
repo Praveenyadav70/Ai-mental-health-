@@ -29,9 +29,9 @@ window.renderNavbar = function() {
 
   const role = user.role || 'patient';
   const roleNameMap = {
-    patient: 'Patient Portal',
-    doctor: 'Doctor & Specialist Portal',
-    driver: 'Ambulance Paramedic Portal'
+    patient: 'Mental Wellness & Seeker Portal',
+    doctor: 'Psychiatrist & Therapist Portal',
+    driver: 'Crisis Field Support Portal'
   };
 
   const activeSos = state.getActiveEmergencyForUser ? state.getActiveEmergencyForUser() : null;
@@ -44,25 +44,25 @@ window.renderNavbar = function() {
         </button>
 
         <div class="nav-brand" onclick="window.appState ? window.appState.setActiveView('dashboard') : null" style="cursor: pointer;">
-          <div class="brand-icon"><i data-lucide="cross"></i></div>
+          <div class="brand-icon" style="background: linear-gradient(135deg, #7C3AED 0%, #0284C7 100%);"><i data-lucide="brain"></i></div>
           <div>
-            <div class="brand-title">MEDI<span>RESQ</span></div>
-            <div style="font-size: 0.65rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px;">${(roleNameMap[role] || 'EMERGENCY HEALTH CLOUD').toUpperCase()}</div>
+            <div class="brand-title">AURA<span>MIND</span></div>
+            <div style="font-size: 0.65rem; color: #A855F7; font-weight: 700; letter-spacing: 0.5px;">${(roleNameMap[role] || 'AI MENTAL HEALTH & DISTRESS PLATFORM').toUpperCase()}</div>
           </div>
         </div>
       </div>
 
-      <!-- Right Actions: Medi Nova + Theme Toggle + SOS + Sync + Logout -->
+      <!-- Right Actions: Dr. Aastha AI + Theme Toggle + Crisis SOS + Sync + Logout -->
       <div class="nav-actions">
-        <!-- Medi Nova Mental Health Button -->
+        <!-- Dr. Aastha AI Therapist Button -->
         <button 
           class="btn btn-sm" 
-          style="background: linear-gradient(135deg, #7C3AED 0%, #0284C7 100%); color: #FFFFFF; font-weight: 700; border: none; border-radius: var(--radius-full); padding: 0.35rem 0.8rem; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);" 
-          onclick="window.mediNova ? window.mediNova.openModal() : null"
-          title="Open Medi Nova AI Mental Health & Trauma Shield"
+          style="background: linear-gradient(135deg, #7C3AED 0%, #0284C7 100%); color: #FFFFFF; font-weight: 700; border: none; border-radius: var(--radius-full); padding: 0.35rem 0.85rem; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);" 
+          onclick="window.mediNova ? window.mediNova.openModal() : (window.appState.setActiveView('ai-therapy'))"
+          title="Consult Dr. Aastha (Empathetic AI Psychiatrist)"
         >
-          <i data-lucide="brain" style="width: 16px; height: 16px;"></i>
-          <span>Medi Nova</span>
+          <i data-lucide="sparkles" style="width: 15px; height: 15px;"></i>
+          <span>Dr. Aastha AI</span>
         </button>
 
         <!-- Theme Switcher (Light / Dark) -->
@@ -76,15 +76,10 @@ window.renderNavbar = function() {
           <i data-lucide="${document.body.classList.contains('light-theme') ? 'moon' : 'sun'}"></i>
         </button>
 
-        ${activeSos ? `
-          <button class="btn btn-danger btn-sm" style="animation: pulse-glow 1s infinite;" onclick="window.appState.setActiveView('${role === 'driver' ? 'driver-current-trip' : 'ambulance-request'}')">
-            <i data-lucide="siren"></i> LIVE SOS (${activeSos.etaMinutes || 3}m)
-          </button>
-        ` : (role === 'patient' ? `
-          <button class="btn-sos" onclick="window.openSosModal()">
-            <i data-lucide="siren"></i> SOS AMBULANCE
-          </button>
-        ` : '')}
+        <!-- 24/7 Crisis SOS Helpline -->
+        <button class="btn-sos" onclick="window.openSosModal()" style="background: linear-gradient(135deg, #DC2626 0%, #7C3AED 100%);" title="Instant Crisis SOS & Tele-MANAS Helpline">
+          <i data-lucide="shield-alert"></i> CRISIS SOS (14416)
+        </button>
 
         <button class="btn btn-icon btn-sm" title="Push Cloud Sync to Firebase" onclick="window.triggerFirebaseSync()">
           <i data-lucide="cloud"></i>

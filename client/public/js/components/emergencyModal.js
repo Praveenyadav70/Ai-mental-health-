@@ -192,12 +192,12 @@ window.handleSosSubmit = async function(e) {
 
   const res = await window.api.createEmergency(payload);
   if (res.success) {
-    alert(`🚨 EMERGENCY AMBULANCE DISPATCHED!\nIncident #${res.emergency.id} assigned to ${res.emergency.assignedDriverName} (${res.emergency.ambulancePlateNumber}). ETA: 3 mins.`);
+    alert(`🛡️ 24/7 CRISIS DISTRESS BEACON ACTIVE!\n\nYour emergency distress alert has been logged (Incident #${res.emergency.id}) and notification dispatched to your guardian (${phone}).\n\nImmediate Helplines:\n📞 Tele-MANAS: 14416 (Toll-Free 24x7)\n📞 KIRAN Mental Health: 1800-599-0019\n\nOpening Dr. Aastha AI empathetic support immediately.`);
     window.closeSosModal();
-    if (window.appState) window.appState.setActiveView('ambulance-request');
+    if (window.appState) window.appState.setActiveView('ai-therapy');
     if (window.refreshAllData) await window.refreshAllData();
   } else {
-    alert('Failed to dispatch emergency: ' + (res.message || 'Error occurred'));
+    alert('Failed to dispatch crisis beacon: ' + (res.message || 'Error occurred'));
   }
 };
 

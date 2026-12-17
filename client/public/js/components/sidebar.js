@@ -20,85 +20,77 @@ window.renderSidebar = function() {
 
   let sections = [];
 
-  // 👤 PATIENT NAVIGATION
+  // 👤 PATIENT / MENTAL HEALTH SEEKER NAVIGATION
   if (role === 'patient') {
     sections = [
       {
-        title: 'CLINICAL CARE & VISITS',
+        title: 'MIND CARE & DISTRESS RADAR',
         items: [
-          { id: 'dashboard', label: 'Patient Dashboard', icon: 'layout-dashboard', color: 'cyan' },
-          { id: 'search-doctors', label: 'Search Specialists', icon: 'search', color: 'blue' },
-          { id: 'book-appointment', label: 'Book Consultation', icon: 'calendar-plus', color: 'purple' },
-          { id: 'appointment-history', label: 'My Appointments', icon: 'calendar', color: 'blue' },
-          { id: 'prescriptions', label: 'Digital Prescriptions', icon: 'file-text', color: 'green' }
+          { id: 'dashboard', label: 'MindCare Dashboard', icon: 'layout-dashboard', color: 'cyan', badge: 'Live', badgeType: 'info' },
+          { id: 'ai-therapy', label: 'Dr. Aastha AI Therapy', icon: 'sparkles', badge: 'Voice/Text', badgeType: 'purple', color: 'purple' },
+          { id: 'mood-journal', label: 'Daily Mood Journal', icon: 'smile', color: 'yellow' },
+          { id: 'clinical-assessments', label: 'PHQ-9 & GAD-7 Tests', icon: 'clipboard-check', badge: 'Clinical', badgeType: 'info', color: 'cyan' },
+          { id: 'distress-monitoring', label: 'Distress Analytics (1D/1W)', icon: 'activity', color: 'purple' }
         ]
       },
       {
-        title: 'EMERGENCY & MENTAL HEALTH',
+        title: 'AUTONOMOUS AI HEALING LAB',
         items: [
-          { id: 'ambulance-request', label: 'SOS Ambulance Tracker', icon: 'siren', badge: 'Live GPS', badgeType: 'danger', color: 'red' },
-          { id: 'medi-nova-hub', label: 'Medi Nova AI Shield', icon: 'brain', badge: 'Dr. Aastha', badgeType: 'purple', color: 'purple', action: 'window.mediNova ? window.mediNova.openModal() : null' }
+          { id: 'cbt-distortion-lab', label: 'CBT Thought Challenger', icon: 'zap', badge: 'AI Lab', badgeType: 'purple', color: 'purple' },
+          { id: 'ai-mind-rx', label: 'AI MindRx™ Care Plan', icon: 'file-text', badge: 'Auto Rx', badgeType: 'info', color: 'green' },
+          { id: 'panic-calmer', label: '60-Sec Panic De-Escalator', icon: 'heart-pulse', badge: 'Instant', badgeType: 'danger', color: 'red' }
         ]
       },
       {
-        title: 'EHR & DIAGNOSTICS',
+        title: 'CRISIS SHIELD & GROUNDING',
         items: [
-          { id: 'lab-reports', label: 'Diagnostic Lab Reports', icon: 'activity', color: 'cyan' },
-          { id: 'health-records', label: 'Health Records & EHR', icon: 'shield-check', color: 'green' },
-          { id: 'profile', label: 'Medical Profile & Contacts', icon: 'user', color: 'blue' }
+          { id: 'grounding-toolkit', label: '4-7-8 Breathing & Soundscapes', icon: 'wind', color: 'cyan' },
+          { id: 'support-centers', label: 'Safe Havens & Clinics', icon: 'map-pin', color: 'green' },
+          { id: 'crisis-sos-trigger', label: 'Crisis SOS (14416)', icon: 'shield-alert', badge: '24/7', badgeType: 'danger', color: 'red', action: 'window.openSosModal ? window.openSosModal() : null' },
+          { id: 'profile', label: 'Confidential Profile', icon: 'user', color: 'blue' }
         ]
       }
     ];
   }
 
-  // 👨‍⚕️ DOCTOR NAVIGATION
+  // 👨‍⚕️ PSYCHIATRIST / THERAPIST NAVIGATION
   else if (role === 'doctor') {
     sections = [
       {
-        title: 'PRACTICE & APPOINTMENTS',
+        title: 'CLINICAL PSYCHIATRY & TRIAGE',
         items: [
-          { id: 'dashboard', label: 'Doctor Command Center', icon: 'layout-dashboard', color: 'purple' },
-          { id: 'doctor-appointments', label: 'Consultation Queue', icon: 'calendar', badge: 'Live Queue', badgeType: 'info', color: 'cyan' },
-          { id: 'doctor-patients', label: 'Assigned Patient Records', icon: 'users', color: 'blue' },
-          { id: 'doctor-availability', label: 'Availability Schedule', icon: 'clock', color: 'yellow' }
+          { id: 'dashboard', label: 'Therapist Command HQ', icon: 'layout-dashboard', color: 'purple' },
+          { id: 'doctor-appointments', label: 'Therapy Queue & Calls', icon: 'calendar', badge: 'Live Queue', badgeType: 'info', color: 'cyan' },
+          { id: 'doctor-patients', label: 'Patient Clinical EHR', icon: 'users', color: 'blue' },
+          { id: 'doctor-ai-mental-health', label: 'Distress Analytics (1D/1W/1M)', icon: 'activity', badge: 'AI Radar', badgeType: 'info', color: 'purple' }
         ]
       },
       {
-        title: 'CLINICAL TOOLS & RX',
+        title: 'CARE PLANS & CREDENTIALS',
         items: [
-          { id: 'doctor-prescription-gen', label: 'Write Digital Rx', icon: 'file-plus', color: 'green' },
-          { id: 'doctor-lab-reports', label: 'Pathology & Lab Reports', icon: 'microscope', color: 'cyan' },
-          { id: 'doctor-ai-mental-health', label: 'AI Patient Records (1D/1W/1M)', icon: 'brain', badge: '1D/1W/1M', badgeType: 'info', color: 'purple' },
-          { id: 'medi-nova-hub', label: 'MoSJE Distress Monitor', icon: 'brain', badge: 'AI Grok', badgeType: 'purple', color: 'purple', action: 'window.mediNova ? window.mediNova.openModal() : null' }
-        ]
-      },
-      {
-        title: 'EMERGENCY & PRIVILEGES',
-        items: [
-          { id: 'doctor-emergencies', label: 'Trauma ER Inflow', icon: 'alert-circle', badge: 'ER Alert', badgeType: 'danger', color: 'red' },
-          { id: 'doctor-profile', label: 'Specialist Credentials', icon: 'stethoscope', color: 'purple' }
+          { id: 'doctor-prescription-gen', label: 'Write Psychiatric Rx', icon: 'file-plus', color: 'green' },
+          { id: 'doctor-availability', label: 'Session Availability', icon: 'clock', color: 'yellow' },
+          { id: 'doctor-profile', label: 'Doctor Credentials', icon: 'stethoscope', color: 'purple' }
         ]
       }
     ];
   }
 
-  // 🚑 DRIVER / PARAMEDIC NAVIGATION
+  // 🛡️ CRISIS RESPONSE FIELD OFFICER NAVIGATION
   else if (role === 'driver') {
     sections = [
       {
-        title: 'RESCUE & ROUTING',
+        title: 'CRISIS INTERVENTION',
         items: [
-          { id: 'dashboard', label: 'Paramedic HUD', icon: 'layout-dashboard', color: 'yellow' },
-          { id: 'driver-current-trip', label: 'Live Emergency Route', icon: 'navigation', badge: 'Active', badgeType: 'danger', color: 'red' }
+          { id: 'dashboard', label: 'Crisis Officer HUD', icon: 'layout-dashboard', color: 'yellow' },
+          { id: 'driver-current-trip', label: 'Live Rescue Beacon', icon: 'navigation', badge: 'Active', badgeType: 'danger', color: 'red' }
         ]
       },
       {
-        title: 'FLEET & TRIAGE',
+        title: 'CRISIS RESPONSE LOGS',
         items: [
-          { id: 'ambulance-details', label: 'Ambulance ACLS Setup', icon: 'truck', color: 'yellow' },
-          { id: 'driver-trip-history', label: 'Rescue Mission Logs', icon: 'history', color: 'cyan' },
-          { id: 'driver-verification', label: 'License & Certifications', icon: 'award', color: 'green' },
-          { id: 'driver-profile', label: 'Paramedic Profile', icon: 'user', color: 'blue' }
+          { id: 'driver-trip-history', label: 'Intervention Logs', icon: 'history', color: 'cyan' },
+          { id: 'driver-profile', label: 'Responder Profile', icon: 'user', color: 'blue' }
         ]
       }
     ];

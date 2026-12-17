@@ -256,31 +256,31 @@ window.renderAuth = function(force = false) {
             ` : ''}
 
             <div style="text-align: center; margin-bottom: 1.75rem;">
-              <div class="brand-icon" style="width: 52px; height: 52px; margin: 0 auto 0.85rem; font-size: 1.4rem; background: rgba(0, 229, 212, 0.15); border: 2px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                <i data-lucide="log-in" style="color: var(--primary);"></i>
+              <div class="brand-icon" style="width: 52px; height: 52px; margin: 0 auto 0.85rem; font-size: 1.4rem; background: rgba(168, 85, 247, 0.15); border: 2px solid var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="brain" style="color: var(--secondary);"></i>
               </div>
               <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem;">
-                Sign In to <span style="color: var(--primary);">MEDIRESQ</span>
+                Sign In to <span style="background: linear-gradient(135deg, #A855F7, #38BDF8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AURA MIND</span>
               </h2>
               <p style="color: var(--text-muted); font-size: 0.88rem;">
-                Emergency Healthcare & Real-Time Telehealth Cloud
+                AI-Based Mental Health Support & Distress Monitoring Platform
               </p>
             </div>
 
             <!-- Fast Role Switcher Chips -->
             <div style="margin-bottom: 1.25rem; background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
               <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">
-                ⚡ 1-Click Fast Persona Login
+                ⚡ 1-Click Persona Login
               </div>
               <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                <button type="button" class="btn btn-xs btn-secondary" onclick="window.fastRoleLogin('patient')" style="flex: 1; border-color: rgba(0,229,212,0.4); color: var(--text-main);">
-                  👤 Patient
+                <button type="button" class="btn btn-xs btn-secondary" onclick="window.fastRoleLogin('patient')" style="flex: 1; border-color: rgba(168,85,247,0.4); color: var(--text-main);">
+                  👤 Patient (MindCare)
                 </button>
                 <button type="button" class="btn btn-xs btn-secondary" onclick="window.fastRoleLogin('doctor')" style="flex: 1; border-color: rgba(56,189,248,0.4); color: #38BDF8;">
-                  🩺 Doctor
+                  🧠 Psychiatrist
                 </button>
-                <button type="button" class="btn btn-xs btn-secondary" onclick="window.fastRoleLogin('driver')" style="flex: 1; border-color: rgba(255,46,68,0.4); color: #FFA19B;">
-                  🚑 Paramedic
+                <button type="button" class="btn btn-xs btn-secondary" onclick="window.fastRoleLogin('driver')" style="flex: 1; border-color: rgba(239,68,68,0.4); color: #FFA19B;">
+                  🛡️ Crisis Specialist
                 </button>
               </div>
             </div>
@@ -323,21 +323,21 @@ window.renderAuth = function(force = false) {
               <div class="form-group mb-3">
                 <label class="form-label" style="font-size: 0.8rem;" for="auth-role">Access Portal Role</label>
                 <select id="auth-role" name="role" class="form-control" style="padding: 0.65rem 0.85rem;">
-                  <option value="patient" ${formCache.loginRole === 'patient' ? 'selected' : ''}>Patient Portal</option>
-                  <option value="doctor" ${formCache.loginRole === 'doctor' ? 'selected' : ''}>Doctor & Specialist Portal</option>
-                  <option value="driver" ${formCache.loginRole === 'driver' ? 'selected' : ''}>Ambulance Paramedic Portal</option>
+                  <option value="patient" ${formCache.loginRole === 'patient' ? 'selected' : ''}>MindCare Patient Portal</option>
+                  <option value="doctor" ${formCache.loginRole === 'doctor' ? 'selected' : ''}>Psychiatrist & CBT Therapist Portal</option>
+                  <option value="driver" ${formCache.loginRole === 'driver' ? 'selected' : ''}>Crisis First Responder & Tele-MANAS</option>
                 </select>
               </div>
 
-              <button type="submit" id="btn-submit-login" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700; font-size: 1rem;">
-                <i data-lucide="log-in"></i> Sign In to Portal
+              <button type="submit" id="btn-submit-login" class="btn btn-primary w-full mt-2" style="padding: 0.8rem; font-weight: 700; font-size: 1rem; background: linear-gradient(135deg, #7C3AED, #0284C7); border: none;">
+                <i data-lucide="log-in"></i> Sign In to MindCare Portal
               </button>
             </form>
 
             <div style="text-align: center; margin-top: 1.5rem; font-size: 0.92rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
-              New Patient? 
-              <a href="/register" onclick="event.preventDefault(); window.switchAuthTab('register');" style="color: var(--primary); font-weight: 800; text-decoration: none; margin-left: 0.35rem; display: inline-flex; align-items: center; gap: 0.3rem;">
-                Create Patient Profile (Register) <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+              New User? 
+              <a href="/register" onclick="event.preventDefault(); window.switchAuthTab('register');" style="color: var(--secondary); font-weight: 800; text-decoration: none; margin-left: 0.35rem; display: inline-flex; align-items: center; gap: 0.3rem;">
+                Create Mental Health Profile (Register) <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
               </a>
             </div>
 
@@ -626,7 +626,7 @@ window.renderAuth = function(force = false) {
   container.innerHTML = `
     <div class="medi-nova-landing-wrapper">
       
-      <!-- ================= 1. MEDI NOVA CARE CENTER HERO SECTION ================= -->
+      <!-- ================= 1. AURA MIND CARE CENTER HERO SECTION ================= -->
       <section class="medi-nova-hero-container">
         
         <!-- Left Side: Brand Story, Live Metrics & Action CTAs -->
@@ -635,24 +635,24 @@ window.renderAuth = function(force = false) {
           <div>
             <!-- Illuminated Center Brand Banner -->
             <div class="center-brand-banner">
-              <div class="center-cross-leaf-logo">
-                <i data-lucide="cross"></i>
+              <div class="center-cross-leaf-logo" style="background: rgba(168, 85, 247, 0.2); border: 2px solid var(--secondary); color: var(--secondary);">
+                <i data-lucide="brain"></i>
               </div>
               <div class="center-title-group">
-                <h2>Medi Nova <span>Care Center</span></h2>
+                <h2>AURA MIND <span>Platform</span></h2>
                 <div class="center-subtitle-badge">
                   <span class="pulse-dot"></span>
-                  <span>Apex Level-1 Trauma & Emergency Telehealth Cloud</span>
+                  <span>AI-Based Distress Monitoring & Empathetic Support Cloud</span>
                 </div>
               </div>
             </div>
 
             <!-- Big Impact Headline -->
             <h1 class="hero-headline">
-              Real-Time Care, <span class="gradient-text">Live On-Duty Doctors</span> & AI Emergency Radar
+              AI Mental Health Support, <span class="gradient-text">Continuous Distress Radar</span> & Crisis Shield
             </h1>
             <p class="hero-desc">
-              Welcome to Medi Nova Care Center. Connect directly with our on-duty clinical specialists, access 24/7 empathetic AI triage with Dr. Aastha, or dispatch rapid ACLS emergency ambulances in real-time.
+              Welcome to AURA MIND. Experience confidential, evidence-based mental health care powered by Dr. Aastha AI, standardized clinical screeners (PHQ-9 & GAD-7), longitudinal mood & voice distress tracking, and direct integration with Tele-MANAS (14416) crisis lines.
             </p>
 
             <!-- Live Center Key Performance Indicators Ribbon (Dynamic Telemetry) -->
@@ -661,49 +661,49 @@ window.renderAuth = function(force = false) {
                 <div class="kpi-num text-green">
                   <span class="pulse-dot"></span> ${activeDoctorsCount} Live
                 </div>
-                <div class="kpi-lbl">Doctors In Center</div>
+                <div class="kpi-lbl">Clinicians On Duty</div>
               </div>
               <div class="kpi-item">
                 <div class="kpi-num text-cyan">
-                  <i data-lucide="bed" style="width: 16px; height: 16px;"></i> ${totalFreeBeds}
+                  <i data-lucide="clipboard-check" style="width: 16px; height: 16px;"></i> PHQ & GAD
                 </div>
-                <div class="kpi-lbl">Trauma Beds Free</div>
+                <div class="kpi-lbl">Clinical Screeners</div>
               </div>
               <div class="kpi-item">
                 <div class="kpi-num text-red">
-                  <i data-lucide="siren" style="width: 16px; height: 16px;"></i> ${armedFleetCount} Armed
+                  <i data-lucide="shield-alert" style="width: 16px; height: 16px;"></i> 14416
                 </div>
-                <div class="kpi-lbl">ACLS Fleet GPS</div>
+                <div class="kpi-lbl">Tele-MANAS SOS</div>
               </div>
               <div class="kpi-item">
                 <div class="kpi-num text-purple">
-                  <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> 24/7
+                  <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> 24/7 AI
                 </div>
-                <div class="kpi-lbl">Dr. Aastha AI Care</div>
+                <div class="kpi-lbl">Dr. Aastha Care</div>
               </div>
             </div>
           </div>
 
-          <!-- Telehealth Quick Actions Bar (Clean, Professional Healthcare CTAs) -->
+          <!-- Mental Health Quick Actions Bar -->
           <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
             <button 
               type="button" 
               class="btn btn-primary" 
-              style="flex: 1.35; min-width: 200px; padding: 0.85rem 1.25rem; font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 20px rgba(0, 229, 212, 0.35);"
-              onclick="window.handleGuestAction('dr-aastha', 'Dr. Aastha AI Health Consultation • Baat karne ke liye kripya pehle Register karein')"
+              style="flex: 1.35; min-width: 200px; padding: 0.85rem 1.25rem; font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, #7C3AED, #0284C7); border: none; box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);"
+              onclick="window.handleGuestAction('dr-aastha', 'Dr. Aastha AI MindCare Consultation • Baat karne ke liye kripya pehle Register karein')"
             >
-              <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
-              <span>Doctor se Baat Karein (AI / Live)</span>
+              <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+              <span>Consult Dr. Aastha (AI Therapy)</span>
             </button>
 
             <button 
               type="button" 
               class="btn-sos" 
-              style="flex: 1; min-width: 160px; padding: 0.85rem 1.25rem; font-weight: 800; font-size: 0.95rem; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; gap: 0.5rem;"
-              onclick="window.handleGuestAction('sos-request', 'Emergency Ambulance Dispatch')"
+              style="flex: 1; min-width: 160px; padding: 0.85rem 1.25rem; font-weight: 800; font-size: 0.95rem; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: #EF4444; color: white;"
+              onclick="window.handleGuestAction('sos', 'Crisis SOS & Tele-MANAS Hotline (14416)')"
             >
-              <i data-lucide="siren" style="width: 18px; height: 18px;"></i>
-              <span>Dispatch SOS</span>
+              <i data-lucide="shield-alert" style="width: 18px; height: 18px;"></i>
+              <span>Crisis SOS (14416)</span>
             </button>
           </div>
 
@@ -719,18 +719,18 @@ window.renderAuth = function(force = false) {
       </section>
 
       <!-- ================= 2. LIVE ON-DUTY SPECIALISTS DIRECTORY ================= -->
-      <section class="mt-4" style="background: rgba(8, 27, 34, 0.6); border: 1px solid rgba(0, 229, 212, 0.2); border-radius: var(--radius-xl); padding: 2rem; box-shadow: 0 14px 40px rgba(0,0,0,0.5);">
+      <section class="mt-4" style="background: rgba(8, 27, 34, 0.6); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: var(--radius-xl); padding: 2rem; box-shadow: 0 14px 40px rgba(0,0,0,0.5);">
         <div class="flex-between mb-4" style="flex-wrap: wrap; gap: 1rem;">
           <div>
             <h3 style="font-weight: 800; font-size: 1.4rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-              <i data-lucide="stethoscope" class="text-cyan"></i>
-              Medi Nova Care Center • Live On-Duty Specialists
+              <i data-lucide="brain" class="text-purple"></i>
+              AURA MIND • Clinical Psychologists & Psychiatrists
             </h3>
-            <p class="text-xs text-muted">Direct OPD Consultation, Virtual Encrypted Telehealth, & 24/7 AI Triage Support</p>
+            <p class="text-xs text-muted">Confidential CBT, Trauma Therapy, Emotion Regulation, & 24/7 AI Triage</p>
           </div>
           <div style="display: flex; gap: 0.5rem; align-items: center;">
             <span class="badge badge-success" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
-              🟢 ${activeDoctorsCount} Doctors Present Right Now
+              🟢 ${activeDoctorsCount} Specialists Available Now
             </span>
           </div>
         </div>
@@ -738,10 +738,10 @@ window.renderAuth = function(force = false) {
         <!-- Doctor Cards Grid -->
         <div class="grid-3" style="gap: 1.25rem;">
           ${liveDoctors.map(doc => `
-            <div class="card" style="border: 1px solid rgba(0, 229, 212, 0.2); background: rgba(11, 35, 43, 0.85); transition: transform 0.2s ease, border-color 0.2s ease;" onmouseover="this.style.borderColor='rgba(0,229,212,0.5)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(0,229,212,0.2)'; this.style.transform='translateY(0)'">
+            <div class="card" style="border: 1px solid rgba(168, 85, 247, 0.2); background: rgba(11, 35, 43, 0.85); transition: transform 0.2s ease, border-color 0.2s ease;" onmouseover="this.style.borderColor='rgba(168,85,247,0.5)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(168,85,247,0.2)'; this.style.transform='translateY(0)'">
               
               <div style="display: flex; gap: 0.85rem; align-items: flex-start; margin-bottom: 1rem;">
-                <div style="width: 54px; height: 54px; border-radius: 50%; overflow: hidden; border: 2px solid ${doc.isAiSpecialist ? '#A855F7' : 'var(--primary)'}; flex-shrink: 0; box-shadow: 0 0 15px rgba(0,229,212,0.3);">
+                <div style="width: 54px; height: 54px; border-radius: 50%; overflow: hidden; border: 2px solid ${doc.isAiSpecialist ? '#A855F7' : 'var(--primary)'}; flex-shrink: 0; box-shadow: 0 0 15px rgba(168,85,247,0.3);">
                   <img src="${doc.avatar}" style="width: 100%; height: 100%; object-fit: cover;" alt="${doc.name}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150';" />
                 </div>
                 <div style="flex: 1; min-width: 0;">
@@ -755,29 +755,29 @@ window.renderAuth = function(force = false) {
 
               <div style="background: rgba(0,0,0,0.25); border-radius: var(--radius-sm); padding: 0.65rem 0.85rem; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem;">
                 <div class="flex-between mb-1">
-                  <span class="text-muted">OPD Clinic:</span>
-                  <span style="font-weight: 700; color: var(--text-main);">${doc.opdRoom || 'Room 102'}</span>
+                  <span class="text-muted">Therapy Clinic:</span>
+                  <span style="font-weight: 700; color: var(--text-main);">${doc.opdRoom || 'MindCare Suite 102'}</span>
                 </div>
                 <div class="flex-between mb-1">
                   <span class="text-muted">Live Status:</span>
                   <span style="color: #10B981; font-weight: 700; display: flex; align-items: center; gap: 0.3rem;">
-                    <span class="pulse-dot"></span> On Duty (Present)
+                    <span class="pulse-dot"></span> On Duty (Available)
                   </span>
                 </div>
                 <div class="flex-between">
-                  <span class="text-muted">Est. OPD Wait:</span>
+                  <span class="text-muted">Est. Session Wait:</span>
                   <span style="font-weight: 700; color: var(--primary);">${doc.opdWaitTimeMinutes || 5} Mins</span>
                 </div>
               </div>
 
               <div style="display: flex; gap: 0.5rem;">
                 ${doc.isAiSpecialist ? `
-                  <button type="button" class="btn w-full" style="background: linear-gradient(135deg, #7C3AED 0%, #0284C7 100%); color: #fff; font-weight: 700; border: none; font-size: 0.85rem; padding: 0.55rem;" onclick="window.handleGuestAction('dr-aastha', 'Consult Dr. Aastha (AI)')">
+                  <button type="button" class="btn w-full" style="background: linear-gradient(135deg, #7C3AED 0%, #0284C7 100%); color: #fff; font-weight: 700; border: none; font-size: 0.85rem; padding: 0.55rem;" onclick="window.handleGuestAction('dr-aastha', 'Consult Dr. Aastha (AI Therapy)')">
                     <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> Consult Dr. Aastha (AI)
                   </button>
                 ` : `
-                  <button type="button" class="btn btn-primary w-full" style="font-size: 0.85rem; padding: 0.55rem; font-weight: 700;" onclick="window.handleGuestAction('video-call', 'Consultation with ${doc.name}')">
-                    <i data-lucide="video" style="width: 14px; height: 14px;"></i> Book Consultation
+                  <button type="button" class="btn btn-primary w-full" style="font-size: 0.85rem; padding: 0.55rem; font-weight: 700;" onclick="window.handleGuestAction('video-call', 'Therapy Session with ${doc.name}')">
+                    <i data-lucide="video" style="width: 14px; height: 14px;"></i> Book Therapy Session
                   </button>
                 `}
               </div>
@@ -787,15 +787,15 @@ window.renderAuth = function(force = false) {
         </div>
       </section>
 
-      <!-- ================= 3. REGIONAL EMERGENCY & TRAUMA HOSPITALS (REAL-TIME DATA) ================= -->
+      <!-- ================= 3. REGIONAL PSYCHIATRIC CENTERS & SAFE HAVENS (REAL-TIME DATA) ================= -->
       <section class="mt-4" style="background: rgba(8, 27, 34, 0.6); border: 1px solid rgba(0, 229, 212, 0.2); border-radius: var(--radius-xl); padding: 2rem; box-shadow: 0 14px 40px rgba(0,0,0,0.5);">
         <div class="flex-between mb-4" style="flex-wrap: wrap; gap: 1rem;">
           <div>
             <h3 style="font-weight: 800; font-size: 1.4rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-              <i data-lucide="building-2" class="text-cyan"></i>
-              Connected Trauma Hospitals & Critical ICU Capacity
+              <i data-lucide="shield-heart" class="text-cyan"></i>
+              Affiliated Psychiatric Centers & Crisis Safe Havens
             </h3>
-            <p class="text-xs text-muted">Real-time bed telemetry, emergency helpline dispatch, & live oxygen availability</p>
+            <p class="text-xs text-muted">Real-time psychiatric crisis bed telemetry, 24/7 de-escalation units, & Tele-MANAS support</p>
           </div>
           <div style="display: flex; gap: 0.5rem; align-items: center;">
             <span class="badge badge-primary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
@@ -809,7 +809,7 @@ window.renderAuth = function(force = false) {
           ${hospitalsList.map(h => `
             <div class="card" style="border: 1px solid rgba(0, 229, 212, 0.2); background: rgba(11, 35, 43, 0.85); transition: transform 0.2s ease, border-color 0.2s ease;" onmouseover="this.style.borderColor='rgba(0,229,212,0.5)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(0,229,212,0.2)'; this.style.transform='translateY(0)'">
               <div class="flex-between mb-2">
-                <span class="badge badge-cyan" style="font-size: 0.72rem; font-weight: 700;">${h.traumaLevel || 'Trauma Center'}</span>
+                <span class="badge badge-purple" style="font-size: 0.72rem; font-weight: 700;">${h.traumaLevel ? h.traumaLevel.replace('Trauma Center', 'Mental Health Unit') : 'Psychiatric Unit'}</span>
                 <span style="color: #F59E0B; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 0.2rem;">
                   ★ ${h.rating || 4.8}
                 </span>
@@ -824,25 +824,25 @@ window.renderAuth = function(force = false) {
               <!-- Real-time Bed Capacities Strip -->
               <div style="background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); padding: 0.75rem 0.85rem; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem;">
                 <div class="flex-between mb-1">
-                  <span class="text-muted">Total Available Beds:</span>
-                  <span style="font-weight: 800; color: #10B981;">${h.availableBeds || 20} / ${h.totalBeds || 200} Free</span>
+                  <span class="text-muted">Crisis Safe Beds:</span>
+                  <span style="font-weight: 800; color: #10B981;">${h.availableBeds || 12} / ${h.totalBeds || 80} Available</span>
                 </div>
                 <div class="flex-between mb-1">
-                  <span class="text-muted">ICU Critical Beds:</span>
-                  <span style="font-weight: 700; color: #38BDF8;">${h.availableICUBeds || 6} / ${h.totalICUBeds || 30} Available</span>
+                  <span class="text-muted">De-escalation Suites:</span>
+                  <span style="font-weight: 700; color: #38BDF8;">${h.availableICUBeds || 4} Available</span>
                 </div>
                 <div class="flex-between">
-                  <span class="text-muted">Oxygen Equipped:</span>
-                  <span style="font-weight: 700; color: #A855F7;">${h.availableOxygenBeds || 15} Beds Free</span>
+                  <span class="text-muted">Helpline Access:</span>
+                  <span style="font-weight: 700; color: #A855F7;">24/7 Tele-MANAS (14416)</span>
                 </div>
               </div>
 
               <div style="display: flex; gap: 0.5rem;">
-                <a href="tel:${(h.emergencyHelpline || '108').split('/')[0].trim()}" class="btn btn-secondary flex-1" style="font-size: 0.8rem; padding: 0.55rem; text-decoration: none; justify-content: center;">
-                  <i data-lucide="phone-call" style="width: 14px; height: 14px;"></i> Helpline
+                <a href="tel:14416" class="btn btn-secondary flex-1" style="font-size: 0.8rem; padding: 0.55rem; text-decoration: none; justify-content: center;">
+                  <i data-lucide="phone-call" style="width: 14px; height: 14px;"></i> 14416
                 </a>
-                <button type="button" class="btn btn-primary flex-1" style="font-size: 0.8rem; padding: 0.55rem;" onclick="window.handleGuestAction('sos-request', 'Emergency Ambulance Dispatch to ${h.name}')">
-                  <i data-lucide="siren" style="width: 14px; height: 14px;"></i> Dispatch SOS
+                <button type="button" class="btn btn-danger flex-1" style="font-size: 0.8rem; padding: 0.55rem;" onclick="window.handleGuestAction('sos', 'Crisis Intervention at ${h.name}')">
+                  <i data-lucide="shield-alert" style="width: 14px; height: 14px;"></i> Crisis SOS
                 </button>
               </div>
             </div>

@@ -72,7 +72,7 @@ app.use('/api', async (req, res) => {
 // Admin Web Routes
 app.get('/login', (req, res) => {
   res.render('login', {
-    title: 'MEDIRESQ Admin - Command HQ Authentication',
+    title: 'AURA MIND Admin - Distress Monitoring & Mental Health HQ',
     firebaseConfig,
     isFirebaseConnected: true,
     backendUrl: BACKEND_URL,
@@ -82,29 +82,29 @@ app.get('/login', (req, res) => {
 
 app.get('/dashboard', (req, res) => {
   res.render('dashboard', {
-    title: 'MEDIRESQ Admin - Operations Command Center',
+    title: 'AURA MIND Admin - Distress Monitoring & Mental Health HQ',
     firebaseConfig,
     isFirebaseConnected: true,
     backendUrl: BACKEND_URL,
-    broadcastMessage: 'Central Emergency Command HQ Operational. All hospital feeds online.'
+    broadcastMessage: 'AURA MIND Distress Monitoring & Tele-MANAS Command feeds online.'
   });
 });
 
 app.get('*', (req, res) => {
   res.render('index', {
-    title: 'MEDIRESQ Admin - Emergency Operations Command',
-    platform: 'MEDIRESQ Central Command HQ',
-    version: '1.0.0',
+    title: 'AURA MIND Admin - AI Mental Health & Distress Operations Command',
+    platform: 'AURA MIND Central Operations HQ',
+    version: '2.0.0',
     firebaseConfig,
     isFirebaseConnected: true,
     backendUrl: BACKEND_URL,
-    broadcastMessage: 'Central Emergency Command HQ Operational. All hospital feeds online.'
+    broadcastMessage: 'AURA MIND Distress Monitoring & Tele-MANAS Command feeds online.'
   });
 });
 
 app.listen(PORT, () => {
   console.log('================================================================');
-  console.log(`🛡️ MEDIRESQ Admin Command Center running at: http://localhost:${PORT}`);
+  console.log(`🛡️ AURA MIND Admin Command Center running at: http://localhost:${PORT}`);
   console.log(`🔗 Connected Backend API: ${BACKEND_URL}`);
   console.log('================================================================');
 });

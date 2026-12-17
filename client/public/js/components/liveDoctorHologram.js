@@ -399,10 +399,11 @@
               </span>
               <div class="roster-filter-pills">
                 <button class="roster-filter-btn ${this.selectedFilter === 'all' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('all')">All</button>
-                <button class="roster-filter-btn ${this.selectedFilter === 'cardio' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('cardio')">Cardiology</button>
-                <button class="roster-filter-btn ${this.selectedFilter === 'neuro' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('neuro')">Neurology</button>
-                <button class="roster-filter-btn ${this.selectedFilter === 'pediatric' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('pediatric')">Pediatrics</button>
                 <button class="roster-filter-btn ${this.selectedFilter === 'ai' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('ai')">Dr. Aastha AI</button>
+                <button class="roster-filter-btn ${this.selectedFilter === 'psychiatry' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('psychiatry')">Psychiatry</button>
+                <button class="roster-filter-btn ${this.selectedFilter === 'cbt' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('cbt')">CBT Therapy</button>
+                <button class="roster-filter-btn ${this.selectedFilter === 'psychology' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('psychology')">Psychology</button>
+                <button class="roster-filter-btn ${this.selectedFilter === 'crisis' ? 'active' : ''}" onclick="window.liveDoctorHologram.setFilter('crisis')">Crisis Care</button>
               </div>
             </div>
 

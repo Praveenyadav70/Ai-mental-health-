@@ -8,7 +8,7 @@
 
 const { dbStore } = require('../data/seedData');
 const crypto = require('crypto');
-const { consultQwenDoctor } = require('../services/aiService');
+const { consultQwenDoctor, consultCbtReframer, generateMindRxAI } = require('../services/aiService');
 
 let RtcTokenBuilder, RtcRole;
 try {
@@ -598,7 +598,8 @@ exports.consultAiDoctor = async (req, res) => {
     }
 
     // Step 2B: Fallback: Attempt Google Gemini API (gemini-flash-latest) if HF not set
-    const geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || process.env.API_KEY;
+    const rawGeminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || process.env.API_KEY;
+    const geminiApiKey = (rawGeminiKey && rawGeminiKey.startsWith('AIzaSy')) ? rawGeminiKey : null;
     if (!evaluation && geminiApiKey) {
       try {
         const languageInstruction = isEn 
@@ -632,6 +633,7 @@ Rules:
         const geminiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${geminiApiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(3000),
           body: JSON.stringify({
             contents: [
               {
@@ -1776,6 +1778,39 @@ exports.getVoiceMails = async (req, res) => {
   } catch (error) {
     console.error('Error getting voicemails:', error);
     return res.status(500).json({ success: false, message: 'Failed to retrieve voice mails.' });
+  }
+};
+
+// 12. Autonomous AI Cognitive Distortion & CBT Reframing Analysis
+exports.analyzeCbtDistortions = async (req, res) => {
+  try {
+    const { thought, language } = req.body;
+    if (!thought || !thought.trim()) {
+      return res.status(400).json({ success: false, message: 'Please provide a thought to analyze.' });
+    }
+    const result = await consultCbtReframer({ thought: thought.trim(), language: language || 'hinglish' });
+    return res.status(200).json(result);
+  } catch (error) {
+    console.error('Error in analyzeCbtDistortions:', error);
+    return res.status(500).json({ success: false, message: 'Failed to analyze thought.' });
+  }
+};
+
+// 13. Autonomous AI MindRx™ Care Plan Generator
+exports.generateMindRx = async (req, res) => {
+  try {
+    const { distressScore, phqScore, gadScore, symptoms, mood } = req.body;
+    const result = await generateMindRxAI({
+      distressScore: distressScore !== undefined ? distressScore : 25,
+      phqScore: phqScore || 0,
+      gadScore: gadScore || 0,
+      symptoms: symptoms || [],
+      mood: mood || 'Neutral'
+    });
+    return res.status(200).json(result);
+  } catch (error) {
+    console.error('Error in generateMindRx:', error);
+    return res.status(500).json({ success: false, message: 'Failed to generate MindRx plan.' });
   }
 };
 

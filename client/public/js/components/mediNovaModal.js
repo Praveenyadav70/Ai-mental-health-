@@ -240,12 +240,12 @@
       btn.onclick = () => this.openModal();
       document.body.appendChild(btn);
 
-      // Persistent Stealth Exit Button at Top Right
+      // Persistent Stealth Exit Button (Bottom Right above Medi Nova trigger, avoids overlapping navbar)
       const stealthBtn = document.createElement('div');
       stealthBtn.id = 'stealth-quick-btn';
       stealthBtn.style.cssText = `
         position: fixed;
-        top: 1rem;
+        bottom: 5.25rem;
         right: 1.5rem;
         z-index: 10001;
         background: rgba(225, 29, 72, 0.15);
@@ -2695,6 +2695,7 @@
         const res = await fetch('http://localhost:5000/api/mental-health/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(8000),
           body: JSON.stringify({
             message: text || 'Please examine the attached medical image / document.',
             image: attachedImage || null,

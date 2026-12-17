@@ -92,23 +92,23 @@ app.get(['/register', '/signup'], (req, res) => {
 
 app.get('/dashboard', (req, res) => {
   res.render('dashboard', {
-    title: 'MEDIRESQ - Patient & Doctor Health Portal',
+    title: 'AURA MIND - Mental Health Support & Distress Monitoring Platform',
     firebaseConfig,
     isFirebaseConnected: true,
     backendUrl: BACKEND_URL,
-    broadcastMessage: 'Emergency trauma lines and ACLS fleet radar are operational.'
+    broadcastMessage: 'AURA MIND Tele-MANAS (14416) crisis lines and continuous AI distress monitoring radar are active.'
   });
 });
 
 app.get('*', (req, res) => {
   res.render('index', {
-    title: 'MEDIRESQ - Emergency Healthcare Platform',
-    platform: 'MEDIRESQ Patient, Doctor & Paramedic Portal',
-    version: '1.0.0',
+    title: 'AURA MIND - AI-Based Mental Health Support and Distress Monitoring Platform',
+    platform: 'AURA MIND MindCare Patient, Psychiatrist & Crisis Portal',
+    version: '2.0.0',
     firebaseConfig,
     isFirebaseConnected: true,
     backendUrl: BACKEND_URL,
-    broadcastMessage: 'Emergency trauma lines and ACLS fleet radar are operational.'
+    broadcastMessage: 'AURA MIND Tele-MANAS (14416) crisis lines and continuous AI distress monitoring radar are active.'
   });
 });
 

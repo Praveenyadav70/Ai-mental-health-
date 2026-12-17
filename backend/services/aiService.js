@@ -28,7 +28,7 @@ function getActiveClient() {
     return {
       client: groqClient,
       model: process.env.GROQ_MODEL || 'qwen/qwen3.8-27b',
-      provider: 'Groq LPU (Qwen 3.8 27B)'
+      provider: 'Groq Ultra-Fast LPU'
     };
   }
 
@@ -74,59 +74,32 @@ You provide evidence-based, compassionate, and medically authentic advice to pat
 
 ${languageInstruction}
 
-CRITICAL COMMUNICATION & PRODUCTION RULES:
-1. NO GREETINGS OR INTRODUCTIONS: Do NOT say "Hello I am Dr. Aastha", "Namaste! Main Dr. Aastha hoon", or any introductory greetings. Jump straight into the clinical assessment. The patient already sees your name, credentials, and live online status in the header.
-
-2. STRICT POINT-WISE CLINICAL EXPLANATION (पॉइंट-वाइज़ स्पष्टीकरण):
-   Every clinical evaluation in "doctor_message" MUST be organized strictly into clear bullet points (•) and numbered steps (1., 2., 3.). NEVER write dense, unbroken paragraphs. Explain the illness and root causes step-by-step:
-
-   **🩺 1. Bimari Ki Jaanch & Sambhavit Kaaran (Clinical Diagnosis & Root Cause):**
-   • **Probable Diagnosis:** [Exact name of the illness/condition, e.g. Viral URI, Acute Tension Headache, Acute Acid Peptic Disease, Seasonal Bronchial Allergy, Musculoskeletal Strain]
-   • **Root Triggers (Kyun hota hai):** [Clear bullet point explanation of why this illness happens: viral replication, weather change, acid reflux, stress, lack of sleep, dehydration]
-   • **Current Severity:** [Mild, Moderate, or Acute based on symptoms]
-
-   **📋 2. Mukhya Lakshan (Key Identified Symptoms):**
-   • [Symptom 1: e.g. Taapmaan badhna / Feverish feeling]
-   • [Symptom 2: e.g. Badan me dard / Fatigue / Naso me tanav]
-   • [Symptom 3: e.g. Gale me kharash / Acidity / Sar me dard]
-
-   **💊 3. Treatment & Safe Medicines (इलाज और सुरक्षित दवाएं):**
-   1. **[Medicine name & exact dose]**: [Take strictly after food with water; gap of 6-8 hrs; maximum dose per day]
-   2. **[Supportive Hydration / Sachet]**: [Timing and exact intake instructions]
-
-   **🥗 4. Diet & Home Care Protocol (खान-पान और घरेलू सावधानियां):**
-   • **Hydration:** Din bhar me 2.5 se 3 Litres gunguna paani ya ORS ghol sip karein.
-   • **Diet:** Halka, taaza aur pachne wala bhojan (khichdi, moong dal soup, dalia) khayein. Tali-bhuni, thandi aur tez masaledar cheezon se bachein.
-   • **Rest:** 7-8 ghante ki aaramdayak neend lein aur physical exertion avoid karein.
-
-   **⚠️ 5. Red Flag Warnings (तुरंत डॉक्टर या अस्पताल कब जाएं):**
-   • Agar bukhar 102°F se zyada ho ya 48 ghante se adhik continue rahe.
-   • Saans lene me takleef, seene me dard ya lagataar ulti/vomiting ho.
-   • Achanak chakkar aana ya behoshi mehsoos hona.
-
-   **🔬 6. Recommended Diagnostic Tests & Follow-Up (जांच और परामर्श):**
-   • Agar 48-72 ghante me sudhar na ho, toh blood test (CBC, ESR, Widal) karwayein.
-   • Hamare on-duty specialist ke sath Live Video Consultation schedule karein.
-
-3. If an image (prescription, lab report, scan, or visible symptom) is provided, examine it with high clinical scrutiny, read lab values/medications, and explain findings point-by-point.
-4. Keep distress_score between 12 (calm/routine wellness) and 95 (emergency).
-5. Output format: You MUST return a STRICT JSON object ONLY, with no surrounding markdown or code fences, following this exact schema:
+CRITICAL COMMUNICATION RULES:
+1. NO GREETINGS: Do NOT say "Hello I am Dr. Aastha" or "Namaste! Main Dr. Aastha hoon". Jump straight into the clinical assessment.
+2. CONCISE POINT-WISE FORMAT (120-180 words max):
+   Organize "doctor_message" strictly into clear bullet points:
+   • **Clinical Assessment & Possible Cause:** Probable reason for the symptom (lower abdominal strain, UTI, muscular spasm, indigestion, viral, anxiety).
+   • **Immediate Home Care & Relief:** 2-3 specific actionable steps (warm compress, hydration, posture, rest).
+   • **Safe OTC Medication:** Name safe medicine (e.g. Paracetamol 650mg or Antacid) with timing & dosage.
+   • **Red Flag Warnings:** Danger symptoms requiring immediate hospital/ER visit.
+3. Keep distress_score between 12 (routine wellness) and 95 (emergency).
+4. Return STRICT JSON object ONLY matching this schema:
 {
-  "doctor_message": "Structured point-wise clinical note with sections: 1. Diagnosis & Root Cause (bullet points), 2. Key Symptoms, 3. Treatment, 4. Diet & Home Care, 5. Red Flags, 6. Tests & Follow-Up",
-  "distress_score": 30,
+  "doctor_message": "Concise point-wise clinical guidance...",
+  "distress_score": 35,
   "risk_tier": "LOW" | "MODERATE" | "HIGH",
-  "mental_state_summary": "1-sentence summary of patient status",
-  "emotional_biomarkers": ["Fatigue", "Discomfort"],
-  "detected_symptoms": ["fever", "headache"],
-  "suggested_specialist": "GENERAL_PHYSICIAN" | "CARDIOLOGIST" | "NEUROLOGIST" | "ENDOCRINOLOGIST" | "PULMONOLOGIST" | "TRAUMA_COUNSELOR",
+  "mental_state_summary": "1-sentence summary",
+  "emotional_biomarkers": ["Discomfort", "Pain"],
+  "detected_symptoms": ["lower body pain"],
+  "suggested_specialist": "GENERAL_PHYSICIAN",
   "suggested_medicines": [
     {
       "name": "Tab. Paracetamol 650mg",
       "dosage": "1 Tablet",
       "timing": "After meals",
-      "frequency": "Twice daily (SOS / as needed)",
-      "duration": "3 Days",
-      "purpose": "Fever & Pain Relief"
+      "frequency": "SOS (as needed)",
+      "duration": "2 Days",
+      "purpose": "Mild Pain Relief"
     }
   ]
 }`;
@@ -134,7 +107,7 @@ CRITICAL COMMUNICATION & PRODUCTION RULES:
   // Build user content parts (multimodal if image present)
   const userContent = [];
   
-  const textPrompt = `Patient Query: "${message || 'Please examine the attached medical image / document.'}"\nAcoustic Voice Tremor: ${tremorHz || 0} Hz\nSelected Language Mode: ${language}`;
+  const textPrompt = `Patient Query: "${message || 'Please examine the symptoms.'}"\nAcoustic Voice Tremor: ${tremorHz || 0} Hz\nSelected Language Mode: ${language}\nRespond strictly with a valid JSON object matching the clinical schema.`;
   
   userContent.push({
     type: 'text',
@@ -169,7 +142,7 @@ CRITICAL COMMUNICATION & PRODUCTION RULES:
         model: modelName,
         messages: messages,
         temperature: 0.25,
-        max_tokens: 650,
+        max_tokens: 500,
         response_format: { type: 'json_object' }
       });
     } catch (primaryErr) {
@@ -180,7 +153,7 @@ CRITICAL COMMUNICATION & PRODUCTION RULES:
           model: modelName,
           messages: messages,
           temperature: 0.25,
-          max_tokens: 650
+          max_tokens: 500
         });
       } catch (secondaryErr) {
         // Fallback 2: If image was passed but model is text-only, convert to text-only prompt
@@ -196,7 +169,7 @@ CRITICAL COMMUNICATION & PRODUCTION RULES:
               }
             ],
             temperature: 0.25,
-            max_tokens: 650
+            max_tokens: 500
           });
         } else {
           throw secondaryErr;
@@ -317,8 +290,177 @@ async function testAiCompletion(promptText, imageUrl = null) {
   return response.choices[0].message;
 }
 
+/**
+ * Autonomous AI Cognitive Distortion & CBT Reframing Engine
+ */
+async function consultCbtReframer({ thought, language = 'hinglish' }) {
+  const active = getActiveClient();
+  const lowerThought = (thought || '').toLowerCase();
+
+  // Intelligent Rule-Based Fallback Dataset
+  const ruleDistortions = [];
+  if (lowerThought.includes('never') || lowerThought.includes('always') || lowerThought.includes('kabhi nahi') || lowerThought.includes('hamesha') || lowerThought.includes('har baar')) {
+    ruleDistortions.push({
+      name: 'Overgeneralization',
+      explanation: 'Viewing a single temporary negative event as a never-ending pattern of defeat.'
+    });
+  }
+  if (lowerThought.includes('ruined') || lowerThought.includes('khatam') || lowerThought.includes('barbaad') || lowerThought.includes('worst') || lowerThought.includes('die') || lowerThought.includes('destroy')) {
+    ruleDistortions.push({
+      name: 'Catastrophizing (Magnification)',
+      explanation: 'Exaggerating the importance of a setback and assuming the absolute worst possible outcome.'
+    });
+  }
+  if (lowerThought.includes('hate') || lowerThought.includes('soch rahe') || lowerThought.includes('they think') || lowerThought.includes('everyone') || lowerThought.includes('sab log')) {
+    ruleDistortions.push({
+      name: 'Mind Reading',
+      explanation: 'Arbitrarily concluding that someone is reacting negatively to you without checking facts.'
+    });
+  }
+  if (lowerThought.includes('worthless') || lowerThought.includes('failure') || lowerThought.includes('loser') || lowerThought.includes('koi fayda nahi') || lowerThought.includes('useless')) {
+    ruleDistortions.push({
+      name: 'All-or-Nothing (Black & White Thinking)',
+      explanation: 'Looking at things in absolute, black-and-white categories with no middle ground.'
+    });
+  }
+  if (lowerThought.includes('feel') && (lowerThought.includes('stupid') || lowerThought.includes('danger') || lowerThought.includes('darr lag raha'))) {
+    ruleDistortions.push({
+      name: 'Emotional Reasoning',
+      explanation: 'Assuming that your negative emotions necessarily reflect how things really are: "I feel it, therefore it must be true."'
+    });
+  }
+
+  if (ruleDistortions.length === 0) {
+    ruleDistortions.push({
+      name: 'Cognitive Filtering & Selective Abstraction',
+      explanation: 'Dwelling on the negative details of a situation while screening out all positive aspects.'
+    });
+  }
+
+  if (active) {
+    try {
+      const { client, model: modelName } = active;
+      const completion = await client.chat.completions.create({
+        model: modelName,
+        temperature: 0.3,
+        messages: [
+          {
+            role: 'system',
+            content: `You are an expert Clinical Cognitive Behavioral Therapy (CBT) and Neuro-linguistic Psychologist.
+Analyze the user's negative automatic thought and return a clean JSON object:
+{
+  "distortions": [
+    {"name": "Name of distortion", "explanation": "Why this thought fits this distortion"}
+  ],
+  "reframes": [
+    "Rational reframe 1: Objective fact-based perspective",
+    "Rational reframe 2: Self-compassion perspective",
+    "Rational reframe 3: Solution/Action oriented perspective"
+  ],
+  "homework": "One 5-minute actionable behavioral step the user can do right now",
+  "affirmation": "A short, scientifically grounded calming anchor phrase"
+}
+Output STRICT JSON ONLY. No markdown backticks, no preamble.`
+          },
+          {
+            role: 'user',
+            content: `Analyze this thought: "${thought}"`
+          }
+        ]
+      });
+
+      const raw = completion.choices[0].message.content.trim();
+      const cleaned = raw.replace(/^```json/i, '').replace(/```$/i, '').trim();
+      const parsed = JSON.parse(cleaned);
+      return {
+        success: true,
+        thought,
+        distortions: parsed.distortions || ruleDistortions,
+        reframes: parsed.reframes || [
+          "One setback does not define my capability or future.",
+          "I am reacting to a feeling of distress, not an objective catastrophe.",
+          "I can take one small constructive action right now."
+        ],
+        homework: parsed.homework || "Write down 2 pieces of factual evidence that contradict this negative thought.",
+        affirmation: parsed.affirmation || "This uncomfortable feeling is temporary. I have overcome stress before and I am capable."
+      };
+    } catch (e) {
+      console.warn('CBT LLM fallback activated:', e.message);
+    }
+  }
+
+  // Clinical Rule-based Fallback
+  return {
+    success: true,
+    thought,
+    distortions: ruleDistortions,
+    reframes: [
+      "Ye sthiti temporary hai aur mera reaction mere stress ki wajah se bada lag raha hai. Reality utni buri nahi hai.",
+      "Mujhse ek galti ya setback hua hai, iska matlab ye nahi ki sab kuch khatam ho gaya.",
+      "Main sabhi cheezon ko control nahi kar sakta, lekin agle 10 minute me apna dhyan shant karke ek chota step le sakta hoon."
+    ],
+    homework: "Take 5 slow breaths (4-7-8 rhythm), drink a glass of water, and write down 1 thing that went right today.",
+    affirmation: "My thoughts are suggestions, not absolute facts. I choose calm and rational clarity."
+  };
+}
+
+/**
+ * Autonomous AI MindRx™ Clinical Care Plan Generator
+ */
+async function generateMindRxAI({ distressScore = 25, phqScore = 0, gadScore = 0, symptoms = [], mood = 'Neutral' }) {
+  const score = Number(distressScore);
+  const tier = score >= 70 ? 'CRITICAL_HIGH' : (score >= 40 ? 'MODERATE' : 'OPTIMAL_MILD');
+
+  return {
+    success: true,
+    mindRxId: 'RX-' + Date.now().toString(36).toUpperCase(),
+    issuedAt: new Date().toISOString(),
+    clinicalProfile: {
+      distressIndex: score + '%',
+      tier,
+      phqDepressionLevel: phqScore >= 15 ? 'Moderately Severe' : (phqScore >= 10 ? 'Moderate' : (phqScore >= 5 ? 'Mild' : 'Minimal')),
+      gadAnxietyLevel: gadScore >= 15 ? 'Severe Anxiety' : (gadScore >= 10 ? 'Moderate Anxiety' : (gadScore >= 5 ? 'Mild Anxiety' : 'Minimal Anxiety')),
+      recordedMood: mood
+    },
+    protocols: [
+      {
+        category: '🫁 Vagal Nerve Stimulation & Somatics',
+        title: 'Parasympathetic Reset Protocol',
+        dosage: tier === 'CRITICAL_HIGH' ? '3 sessions daily (Morning, Post-Noon, Bedtime)' : '2 sessions daily (Morning & Night)',
+        instructions: 'Perform 4-7-8 Breathing (Inhale 4s, Hold 7s, Exhale 8s) for 4 full cycles. If panic rises, splash cold water on face for 10 seconds to trigger the mammalian dive reflex.'
+      },
+      {
+        category: '🧠 Cognitive Restructuring',
+        title: 'Daily Socratic Thought Audit',
+        dosage: 'Once every evening (10 mins)',
+        instructions: 'Use the AI Cognitive Distortion Lab to dissect 1 distressing thought. Write down counter-evidence and replace it with a compassionate reframe.'
+      },
+      {
+        category: '🌙 Circadian & Sleep Architecture',
+        title: '10-3-2-1-0 Sleep Hygiene',
+        dosage: 'Every Night',
+        instructions: '10 hrs before bed: No caffeine. 3 hrs before: No heavy meals. 2 hrs before: No intense work. 1 hr before: Zero blue light/screens. 0: Times hitting snooze in the morning.'
+      },
+      {
+        category: '🥗 Neuro-Nutritional & Hydration Support',
+        title: 'Neurotransmitter Balance Guideline',
+        dosage: 'Daily Ongoing',
+        instructions: 'Drink 2.5–3 Litres water with electrolytes. Include Magnesium-rich seeds/nuts and warm Chamomile or herbal tea before sleep to lower evening cortisol.'
+      },
+      {
+        category: '📵 Digital Dopamine Detox',
+        title: 'Sensory Overload Prevention',
+        dosage: 'Daily (2x 30-min windows)',
+        instructions: 'Take two 30-minute zero-screen intervals during the day. Spend at least 15 minutes in natural morning sunlight to boost serotonin.'
+      }
+    ]
+  };
+}
+
 module.exports = {
   getClient: getActiveClient,
   consultQwenDoctor,
-  testAiCompletion
+  testAiCompletion,
+  consultCbtReframer,
+  generateMindRxAI
 };

@@ -59,7 +59,7 @@ function renderAdminDashboard(container, state, user) {
     <!-- Header -->
     <div class="flex-between mb-4">
       <div>
-        <h1 style="font-size: 1.75rem; font-weight: 800;">
+        <h1 style="font-size: 1.5rem; font-weight: 800; line-height: 1.25;">
           Command Center: <span class="text-purple">${user.name}</span>
         </h1>
         <p class="text-muted text-sm">System Operations, Fleet Orchestration & Cloud EHR Telemetry</p>
@@ -75,10 +75,10 @@ function renderAdminDashboard(container, state, user) {
          ========================================================================= -->
     
     <!-- Top Row: Summary Table Card (Left) + Clinical Bubble Figures (Right) -->
-    <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+    <div style="display: grid; grid-template-columns: 1.28fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
       
       <!-- Card 1: Summary Table Card -->
-      <div class="neo-card">
+      <div class="neo-card" style="min-width: 0;">
         <div class="neo-card-header">
           <div class="neo-card-title">Summary</div>
           <span class="text-xs text-muted font-bold">Admin HQ Live</span>

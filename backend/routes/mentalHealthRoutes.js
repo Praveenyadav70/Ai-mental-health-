@@ -43,5 +43,11 @@ router.get('/voicemail/:userId?', mentalHealthController.getVoiceMails);
 router.get('/consultations', mentalHealthController.getAiConsultations);
 router.get('/consultations/:userId', mentalHealthController.getAiConsultations);
 
+// 12. Autonomous AI Cognitive Distortion & CBT Reframing Analysis
+router.post('/cbt-reframe', mentalHealthController.analyzeCbtDistortions);
+
+// 13. Autonomous AI MindRx™ Care Plan Generator
+router.post('/mind-rx', mentalHealthController.generateMindRx);
+
 module.exports = router;
 
